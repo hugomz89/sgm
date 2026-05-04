@@ -1,0 +1,44 @@
+
+{% extends "layout.html" %}
+{% load i18n %}
+{% load static %}
+{% block correctivo %}  
+
+<div class="cardTabla formactivos">
+
+
+
+    <form method="POST">
+        {% csrf_token %}
+    <br>
+
+        <div style="display:flex">
+        <button
+            class="btn btn-success btnLogin"
+            type="submit"
+            name="accion"
+            value="resolver">
+            Resolver
+        </button>
+
+        <br>
+
+        <button
+            class="btn btn-primary btnLogin"
+            type="submit"
+            name="accion"
+            value="guardar">
+            Guardar
+        </button>
+            <br>
+        <a class="btn btn-dark btnLogin" href="{% url 'correctivo' %}">Volver</a>
+    </div>
+
+    <br>
+        <br>
+        <h3>Editar OT correctiva</h3>
+        {{ form.as_p }}
+    </form>
+</div>
+
+{% endblock %}

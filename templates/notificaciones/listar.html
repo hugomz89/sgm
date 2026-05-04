@@ -1,0 +1,252 @@
+{% extends "layout.html" %}
+{% block title %}CELDAS{% endblock %}
+{% load i18n %}
+{% load static %}
+{% block activos %}   
+
+
+  </br>
+<div class="cardTabla chat-card">
+
+    <h3>Mensajes</h3>
+
+<div id="load-more-container" style="text-align:center; margin-bottom:5px;">
+{% if before_id %}
+    <button
+        id="load-more"
+        data-before-id="{{ before_id }}"
+        style="
+            background:#1f2c33;
+            color:#00a884;
+            border:1px solid #00a884;
+            border-radius:20px;
+            padding:6px 14px;
+            font-size:13px;
+            cursor:pointer;
+            transition:all .2s ease;
+        "
+        onmouseover="this.style.background='#00a884';this.style.color='#0b141a';"
+        onmouseout="this.style.background='#1f2c33';this.style.color='#00a884';"
+    >
+        Ver mensajes anteriores
+    </button>
+{% endif %}
+</div>
+
+<div id="chat-scroll" style="
+    display:flex;
+    flex-direction:column;
+    height:53vh;
+    background:#0b141a;
+    border-radius:20px;
+    padding:20px;
+    overflow-y:auto;
+    box-shadow:0 0 15px rgba(0,0,0,.6);
+">
+
+    {% for n in notificaciones %}
+        <div class="mensaje" data-id="{{ n.id }}" style="
+            display:flex;
+            justify-content:{% if n.user == request.user %}flex-end{% else %}flex-start{% endif %};
+            margin-bottom:14px;
+        ">
+            <div style="
+                max-width:65%;
+                padding:12px 16px;
+                border-radius:18px;
+                background:{% if n.user == request.user %}#005c4b{% else %}#1f2c33{% endif %};
+                color:#e9edef;
+                font-size:14px;
+                line-height:1.4;
+                box-shadow:0 2px 4px rgba(0,0,0,.4);
+            ">
+                <div style="margin-bottom:6px;color:white">
+                    <a class="btnEditar" data-has-perm="{{ perms.mantenimiento.change_correctivo|yesno:'1,0' }}"  style="color:white;text-decoration: none;" type="button" href="{{ n.correctivoid }}">{{ n.message }}</a>
+
+
+                </div>
+
+                <div style="
+                    display:flex;
+                    justify-content:space-between;
+                    font-size:11px;
+                    color:#aebac1;
+                ">
+                    <span>{{ n.user.username }}</span>
+                    <span>{{ n.created_at|date:"H:i" }}</span>
+                    {% if n.user == request.user and n.puede_eliminar %}
+                    <form method="post" action="{% url 'eliminar_notificacion' n.id %}"  onsubmit="return confirm('¿Desea eliminar esta notificación?');" class="ms-2">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-link p-0 text-danger"
+                                title="Eliminar notificación">
+                            <i class="fa fa-trash"></i>
+                        </button>
+                    </form>
+                    {% endif %}
+
+                </div>
+                {% if n.estado == "Resuelto" %}
+                <div style="
+                    display:flex;
+                    justify-content:space-between;
+                    font-size:15px;
+                    color:white;
+                    margin-top:10px;
+                    padding:2px;
+                    font-weight:bold;
+                    background-color:green;
+                    border-radius:10px;
+                    text-align:center;
+                    justify-content:center
+                ">
+
+                        <span>{{ n.estado }}</span>
+
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    {% empty %}
+        <div style="
+            color:#8696a0;
+            text-align:center;
+            margin-top:40px;
+            font-size:14px;
+        ">
+            No hay mensajes
+        </div>
+    {% endfor %}
+</div>
+
+<!-- Input -->
+<form method="post" id="chat-form"  action="{% url 'chat_mensajes' %}" style="
+    display:flex;
+    gap:10px;
+    padding:14px;
+    background:#202c33;
+    border-radius:0 0 20px 20px;
+    margin-top:10px;
+">
+    {% csrf_token %}
+    <input
+        type="file"
+        id="chat-image"
+        name="image"
+        accept="image/*"
+        style="display:none;"
+    >
+
+    <label for="chat-image"
+        style="
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            width:45px;
+            height:45px;
+            border-radius:50%;
+            background:#2a3942;
+            cursor:pointer;
+        ">
+        <i class="fa fa-image" style="color:#00a884;font-size:18px;"></i>
+    </label>
+
+    <input
+        type="text"
+        id="chat-input"
+        name="message"
+        placeholder="Escribe un mensaje..."
+        autocomplete="off"
+        required
+        style="
+            flex:1;
+            border:none;
+            outline:none;
+            padding:12px 16px;
+            border-radius:20px;
+            background:#2a3942;
+            color:white;
+            font-size:14px;
+        "
+    >
+    <button type="submit" style="
+        border:none;
+        background:#00a884;
+        color:white;
+        width:45px;
+        height:45px;
+        border-radius:50%;
+        cursor:pointer;
+        font-size:18px;
+    ">
+        <i class="fa fa-paper-plane"></i>
+    </button>
+</form>
+
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const chat = document.getElementById("chat-scroll");
+    if (chat) {
+        chat.scrollTop = chat.scrollHeight;
+    }
+});
+
+
+
+function bindLoadMore() {
+    const btn = document.getElementById('load-more');
+    if (!btn) return;
+
+    btn.onclick = function () {
+        const beforeId = this.dataset.beforeId;
+
+        fetch(`?before_id=${beforeId}`)
+            .then(r => r.text())
+            .then(html => {
+                const temp = document.createElement('div');
+                temp.innerHTML = html;
+
+                const nuevosMensajes = temp.querySelectorAll('.mensaje');
+                const nuevoBoton = temp.querySelector('#load-more-container');
+
+                if (nuevosMensajes.length === 0) {
+                    btn.remove();
+                    return;
+                }
+
+                const chat = document.getElementById('chat-scroll');
+                const alturaAnterior = chat.scrollHeight;
+
+                nuevosMensajes.forEach(m => chat.prepend(m));
+
+                chat.scrollTop = chat.scrollHeight - alturaAnterior;
+
+                // Reemplazar botón y volver a bindear
+                document.getElementById('load-more-container').innerHTML =
+                    nuevoBoton.innerHTML;
+
+                bindLoadMore();
+            });
+    };
+}
+
+document.addEventListener('DOMContentLoaded', bindLoadMore);
+
+
+document.querySelectorAll(".btnEditar").forEach(btn => {
+    btn.addEventListener("click", function (e) {
+
+        if (this.dataset.hasPerm === "0") {
+            e.preventDefault();
+            return;
+        }
+    });
+});
+
+
+
+</script>
+
+{% endblock %}

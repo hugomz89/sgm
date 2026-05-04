@@ -1,0 +1,34 @@
+{% extends "layout.html" %}
+{% block title %}LOGIN{% endblock %}
+{% load static %}
+{% load i18n %}
+{% block usuarios %}
+<div class="cardTabla login">
+<div id="cont_login" class="container-fluid login-wrapper">
+  <div id="card_login" class="login-card">
+    <h1>Iniciar sesión</h1>
+
+    {% if error_message %}
+      <div class="alert alert-danger" role="alert">
+        {{ error_message }}
+      </div>
+    {% endif %}
+
+    <form id="formulario_login" method="POST" action="">
+      {% csrf_token %}
+      <div class="label_input mb-3">
+        <label for="username" class="form-label">Usuario</label> 
+        <input id="username" type="text" class="form-control"  size="50" maxlength="10" name="username" placeholder="Ingresa tu usuario" required>
+      </div>
+      <div class="label_input mb-3">
+        <label for="password" class="form-label">Contraseña</label>
+        <input type="password" class="form-control" id="password" name="password" placeholder="Ingresa tu contraseña" required>
+      </div>
+      </br>
+      <button type="submit" class="btn btn-dark btnLogin">Entrar</button>
+    </form>
+  </div>
+</div>
+</br>
+</div>
+{% endblock %}

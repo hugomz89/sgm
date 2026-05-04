@@ -1,0 +1,40 @@
+{% extends "layout.html" %}
+{% block title %}AGRUPADOR{% endblock %}
+{% load i18n %}
+{% load static %}
+{% block gut %}   
+
+  <div style="display:flex;justify-content: flex-end;gap:10px;">
+    <a type="button"  href="{% url 'add_planaccion' %}" onclick=""><i class="fa fa-plus-square iconadd" aria-hidden="true"></i></a>
+    <a type="button"  href="#" onclick=""><i class="fa fa-trash iconsub" aria-hidden="true"></i></a>
+  </div>
+  </br>
+  <div class="cardTabla">
+    <h3>Plan de acción/Matriz GUT</h3>
+    <div class="tabla-wrapper">
+      <table>
+      <thead>
+        <tr>
+          <th>Activo</th>
+          <th>Acción</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for planaccion in planacciones %}
+        <tr>
+          <td>{{ planaccion.activo }}</td>
+          <td>
+            <a type="button" href="{% url 'ed_planaccion' planaccion.id %}">{{ planaccion.accion }}</a>
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="9">No hay celdas.</td></tr>
+        {% endfor %}
+      </tbody>
+      </table>
+    </div>
+    </br>
+    </br>
+    </div>
+
+{% endblock %}

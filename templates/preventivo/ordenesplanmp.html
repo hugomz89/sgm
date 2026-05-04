@@ -1,0 +1,53 @@
+{% extends "layout.html" %}
+{% block title %}ORDENES MP{% endblock %}
+{% load i18n %}
+{% load static %}
+{% block preventivo %}   
+
+
+  <div style="display:flex;justify-content: flex-end;gap:10px;">
+    <a type="button"  href="#" onclick=""><i class="fa fa-plus-square iconadd" aria-hidden="true"></i></a>
+    <a type="button"  href="#" onclick=""><i class="fa fa-trash iconsub" aria-hidden="true"></i></a>
+  </div>
+</br>
+  <div class="cardTabla">
+    <h3>Ordenes del PLAN MP</h3>
+  <div class="tabla-wrapper">
+  <table>
+      <tr>
+          <th>ID</th>
+          <th>Activo</th>
+          <th>Tarea</th>
+          <th>Descripción</th>
+          <th>Fecha</th>
+          <th>Estado</th>
+          <th>Acción</th>
+      </tr>
+
+      {% for orden in ordenes %}
+          <tr class="{% if orden.realizado %}realizada{% else %}pendiente{% endif %}">
+              <td>{{ orden.id }}</td>
+              <td>{{ orden.activo }}</td>
+              <td>{{ orden.tarea }}</td>
+              <td>{{ orden.descripcion }}</td>
+              <td>{{ orden.fecha_generada }}</td>
+              <td>
+                  {% if orden.realizado %}
+                      ✔ Realizada
+                  {% else %}
+                      ❌ Pendiente
+                  {% endif %}
+              </td>
+              <td>
+                  {% if not orden.realizado %}
+                      <a href="{% url 'marcar_realizada' orden.id %}">Marcar como realizada</a>
+                  {% endif %}
+              </td>
+          </tr>
+      {% endfor %}
+  </table>
+  </div>
+</br>
+</br>
+</div>
+{% endblock %}

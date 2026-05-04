@@ -1,0 +1,42 @@
+{% extends "layout.html" %}
+{% block title %}AGRUPADOR{% endblock %}
+{% load i18n %}
+{% load static %}
+{% block gut %}   
+
+  <div style="display:flex;justify-content: flex-end;gap:10px;">
+    <a type="button"  href="{% url 'add_tendencia' %}" onclick=""><i class="fa fa-plus-square iconadd" aria-hidden="true"></i></a>
+    <a type="button"  href="#" onclick=""><i class="fa fa-trash iconsub" aria-hidden="true"></i></a>
+  </div>
+  </br>
+  <div class="cardTabla">
+    <h3>Tendencia</h3>
+    <div class="tabla-wrapper">
+      <table>
+      <thead>
+        <tr>
+          <th>Tendencia</th>
+          <th>Valor</th>
+          <th>Obervaciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for tendencia in tendencias %}
+        <tr>
+          <td>
+            <a type="button" href="{% url 'ed_tendencia' tendencia.id %}">{{ tendencia.tendencia }}</a>
+          </td>
+          <td>{{ tendencia.valor }}</td>
+          <td>{{ tendencia.observaciones }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="9">No hay celdas.</td></tr>
+        {% endfor %}
+      </tbody>
+      </table>
+    </div>
+    </br>
+    </br>
+    </div>
+
+{% endblock %}

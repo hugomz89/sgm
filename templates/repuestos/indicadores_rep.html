@@ -1,0 +1,94 @@
+{% extends "layout.html" %}
+{% load static %}
+
+{% block activos %}
+
+<div class="cardTabla">
+    <h3>Activos</h3>
+
+    <div class="grafico-container">
+        <canvas id="graficoBarras"></canvas>
+    </div>
+</div>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0"></script>
+
+<script>
+Chart.register(ChartDataLabels);
+</script>
+
+<script>
+let graficoRepuestos = null;
+
+function cargarDatosGrafico() {
+    fetch("{% url 'repuestos_grafico_ajax' %}")
+        .then(response => response.json())
+        .then(data => {
+
+            if (graficoRepuestos) {
+                graficoRepuestos.data.labels = data.labels;
+                graficoRepuestos.data.datasets[0].data = data.values;
+                graficoRepuestos.update('none'); // CLAVE
+            } else {
+                const ctx = document.getElementById('graficoBarras');
+
+                graficoRepuestos = new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: data.labels,
+                        datasets: [{
+                            label: 'Cantidad por tipo de repuestos',
+                            data: data.values,
+                            backgroundColor: 'rgba(241, 75, 75, 0.4)',
+                            borderColor: 'rgba(54, 162, 235, 1)',
+                            borderWidth: 1,
+                            color: '#ffffff'
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            datalabels: {
+                                anchor: 'end',
+                                align: 'top',
+                                formatter: (value) => value,
+                                color: '#ffffff',
+                                font: {
+                                    weight: 'bold',
+                                    size: '16px'
+                                }
+                            },
+                            legend: {
+                                labels: {
+                                    color: '#ffffff',   // color del texto
+                                    font: {
+                                        size: 13,
+                                        weight: 'bold'
+                                    }
+                                }
+                            },
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: { precision: 0 }
+                            }
+                        }
+                    }
+                });
+            }
+        });
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+    cargarDatosGrafico();
+    setInterval(cargarDatosGrafico, 10000);
+});
+</script>
+
+
+
+{% endblock %}

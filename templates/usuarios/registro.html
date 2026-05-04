@@ -1,0 +1,81 @@
+{% extends "layout.html" %}
+{% block title %}REGISTRO{% endblock %}
+{% load static %}
+{% load i18n %}
+
+{% block usuarios %}
+<div class="cardTabla login">
+<div class="container-fluid login-wrapper">
+    <div class="login-card">
+        <h1>Registrarse</h1> 
+
+        {% if form.non_field_errors %}
+            <ul class="alert alert-danger">
+                {% for error in form.non_field_errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        <form id="registro-form" method="POST" action="">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label for="{{ form.username.id_for_label }}">Usuario</label>
+                {{ form.username }}
+                {% for error in form.username.errors %}
+                <p class="text-danger">{{ error }}</p>
+                {% endfor %}
+            </div>
+
+            <div class="mb-3">
+                <label for="{{ form.email.id_for_label }}">Email</label>
+                {{ form.email }}
+                {% for error in form.password2.errors %}
+                <p class="text-danger">{{ error }}</p>
+                {% endfor %}
+            </div>
+            <div class="mb-3">
+                <label for="{{ form.password1.id_for_label }}">Contraseña</label>
+                {{ form.password1 }}
+                {% for error in form.password1.errors %}
+                <p class="text-danger">{{ error }}</p>
+                {% endfor %}
+            </div>
+
+            <div class="mb-3">
+                <label for="{{ form.password2.id_for_label }}">Confirmar contraseña</label>
+                {{ form.password2 }}
+                {% for error in form.password2.errors %}
+                <p class="text-danger">{{ error }}</p>
+                {% endfor %}
+            </div>
+
+            {% if form.non_field_errors %}
+            <ul class="alert alert-danger">
+                {% for error in form.non_field_errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+
+            <button id="confirm-btn" type="submit" class="btn btn-danger float-right">
+                Registrar
+            </button>
+        </form> 
+                
+    </div>    
+</div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.getElementById("confirm-btn").addEventListener("click", function(e) {
+    if (!confirm("¿Estás seguro de que deseas registrar este usuario?")) {
+        e.preventDefault();
+        alert("Registro cancelado ❌");
+    }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends "layout.html" %}
+{% block title %}PLAN MP{% endblock %}
+{% load i18n %}
+{% load static %}
+{% block preventivo %}   
+
+
+  <div style="display:flex;justify-content: flex-end;gap:10px;">
+    <a type="button"  href="{% url 'add_planmp' %}" onclick=""><i class="fa fa-plus-square iconadd" aria-hidden="true"></i></a>
+    <a type="button"  href="#" onclick=""><i class="fa fa-trash iconsub" aria-hidden="true"></i></a>
+  </div>
+</br>
+  <div class="cardTabla">
+    <h3>Plan MP</h3>
+  <div class="tabla-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Activo</th>
+          <th>Tarea</th>
+          <th>Descripción</th>
+          <th>Tipo Mant.</th>
+          <th>Proveedor</th>                
+          <th>Frecuencia</th>
+          <th>Vigencia</th>
+          <th>Revisión</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for preventivo in preventivos %}
+        <tr>
+          <td>
+            <a type="button" href="{% url 'editar' preventivo.id %}">{{ preventivo.activo }}</a>
+          </td>
+          <td>{{ preventivo.tarea}}</td>
+          <td>{{ preventivo.descripcion}}</td>
+          <td>{{ preventivo.tipomant}}</td>
+          <td>{{ preventivo.proveedor}}</td>
+          <td>{{ preventivo.frecuencia}}</td>
+          <td>{{ preventivo.vigencia}}</td>
+          <td>{{ preventivo.revision}}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="9">No hay activos.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</br>
+</br>
+</div>
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends "layout.html" %}
+{% block title %}Ajax{% endblock %}
+{% load static %}
+{% block repuestos %}
+
+  <div class="container">
+    <div class="row">
+        <div class="col-12 prueba">
+              <h3>Buscar repuesto</h3>
+              <hr/>
+              <div id="contenedor_filtros" class="row">
+                 <div id="filtros_productos"  class="col-xs-12">
+                     <form id="searchr-form"   action="" method="post" >{% csrf_token  %}
+                         <div class="campo_busqueda col-xs-12 "  >
+                             {{ search }}
+                             <input type="button" id="boton_prod" value="Ver datos"/>
+                         </div>
+                      </form>
+                 </div>
+              </div>
+            <div class="row mt-3">
+                <div id="contenedor_filtrado" class="col-12 col-md-6 mx-auto text-center" style="background-color:red"></div>
+            </div>
+
+        </div>
+    </div>
+  </div>
+
+  {% endblock  %}
+  {% block javascript %}
+  {{super}}
+  
+  <script type="text/javascript" src="{% static 'js/jquery-ui.min.js' %}"></script>
+  <script type="text/javascript" src="{% static 'js/ajax.js' %}"></script>
+  
+  
+  <script type="text/javascript">
+    $( "#id_querycom" ).autocomplete({
+         source:"buscar_libro/"
+     });
+
+var csrftoken = $.cookie('csrftoken');
+function csrfSafeMethod(method){
+    return (/^(GET|HEAD|OPTIONS|TRACE)$/.test(method));
+}
+
+$( "#boton_prod" ).click(function(){
+	valor = $( "#id_querycom" ).val();
+	respuestproducto(valor)
+});
+function respuestproducto(valor){
+    $.ajax({
+        beforeSend : function(xhr, settings){
+			if(!csrfSafeMethod(settings.type) && !this.crossDomain){
+				xhr.setRequestHeader("X-CSRFToken", csrftoken);
+			}
+		},
+		url : "/buscar_libro2/",
+		type : "GET",
+		data : { valor : valor,},
+		success : function(json){
+            valor_retornado = "<h2 style='text-align:center;'>"+json[0].codigo+"</h2>"+ "<h2 style='text-align:center;'>"+json[0].aplicacion+"</h2>"
+            $('#contenedor_filtrado').html(valor_retornado);
+            console.log(json[0].codigo);
+		},
+		error : function(xhr, errmsg, err){
+			console.log('Error en carga de respuesta');
+		},
+    });
+}
+
+  </script>
+{% endblock %}
+

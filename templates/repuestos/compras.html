@@ -1,0 +1,55 @@
+{% extends "layout.html" %}
+{% block title %}COMPRAS{% endblock %}
+{% load i18n %}
+{% load static %}
+{% block repuestos %}   
+<div style="display:flex;justify-content: flex-end;gap:10px;">
+  <a type="button"  href="{% url 'agregar_celda' %}" onclick=""><i class="fa fa-plus-square iconadd" aria-hidden="true"></i></a>
+  <a type="button"  href="#" onclick=""><i class="fa fa-trash iconsub" aria-hidden="true"></i></a>
+</div>
+  </br>
+<div class="cardTabla">
+  <h3>Compras</h3>
+  <div class="tabla-wrapper">
+    <table>
+    <thead>
+      <tr>
+        <th>Artículo</th>
+        <th>Cantidad</th>
+        <th>Unidad</th>        
+        <th>Proveedor</th>
+        <th>Fecha</th>
+        <th>Precio</th>
+        <th>Proveedor</th>
+        <th>N°Cotización</th>
+        <th>N° NP</th>
+        <th>N° Remito</th>
+        <th>Observaciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for compra in compras %}
+      <tr>
+        <td>{{ compra.articulo }}</td>
+        <td>{{ compra.cantidad }}</td>
+        <td>{{ compra.unidad }}</td>
+        <td>{{ compra.proveedor }}</td>
+        <td>{{ compra.fecha }}</td>
+        <td>{{ compra.precio }}</td>
+        <td>{{ compra.proveedor }}</td>   
+        <td>{{ compra.numcotizacion }}</td>
+        <td>{{ compra.numnp }}</td>
+        <td>{{ compra.numremito }}</td>
+        <td>{{ compra.observaciones }}</td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="10">No hay celdas.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+</br>
+</br>
+</div>
+{% endblock %}   
+

@@ -1,0 +1,22 @@
+{% extends "layout.html" %}
+{% block title %}MENSAJE ENVIADO{% endblock %}
+{% load static %}
+{% load i18n %}
+{% block contacto %}
+
+<div class="d-flex justify-content-center align-items-center">
+    <div class="col-12 col-md-10 content-box" style="padding:40px;">
+      <div class="alert alert-success text-center" role="alert">
+        <p>Su consulta se ha enviado exitosamente!</p>
+        <p>En breve nos estaremos comunicando con usted.</p>
+      </div>
+    </div>
+  </div>
+  
+
+
+{% endblock %}
+{% block javascript %}
+    <script src="http://cdn.jsdelivr.net/jquery.cookie/1.4.1/jquery.cookie.min.js"></script>
+    <script type="text/javascript" src="{% static 'js/juan_ajax.js' %} " ></script>
+{% endblock %}

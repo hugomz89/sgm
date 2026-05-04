@@ -1,0 +1,74 @@
+{% extends "layout.html" %}
+{% block title %}ACTIVOS{% endblock %}
+{% load i18n %}
+{% load static %}
+{% block activos %}   
+
+  <div style="display:flex;justify-content: flex-end;gap:20px;">
+
+<a href="#" id="toggleFiltros">
+  <i class="fa fa-filter iconadd"></i>
+</a>
+{% if request.GET %}
+  <a href="{% url 'activos' %}" title="Limpiar filtros">
+    <i class="fa fa-times"></i>
+  </a>
+{% endif %}
+
+    <a href="#" id="btnModoSeleccionar">
+      <i class="fa-solid fa-square-check" aria-hidden="true"style="color:rgba(29, 237, 252, 1)"></i>
+    </a>
+
+    <a href="#" id="btnImprimir">
+      <i class="fa fa-print iconadd" aria-hidden="true"style="color:rgba(255, 255, 255, 1)"></i>
+    </a>
+
+  </div>
+  </br>
+  <div class="cardTabla">
+<form method="post" action="{% url 'activos_pdf' %}" id="formImprimir" target="_blank">
+  {% csrf_token %}
+</form>
+
+    <div class="tabla-wrapper">
+<form method="get" id="formFiltros">
+<h4>Registro de logs</h4>
+
+   <table>
+      <thead>
+        <tr>
+          <th>Fecha</th>
+          <th>Usuario</th>
+          <th>Entidad</th>
+          <th>Acción</th>
+          <th>Detalle</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for h in historial %}
+        <tr>
+          <td>{{ h.fecha }}</td>
+          <td>{{ h.usuario|default:"Sistema" }}</td>
+          <td>{{ h.entidad }}</td>
+          <td>
+            {% if h.accion == '+' %}Alta{% endif %}
+            {% if h.accion == '~' %}Modificación{% endif %}
+            {% if h.accion == '-' %}Baja{% endif %}
+          </td>
+          <td>{{ h.detalle }}</td>
+
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    </form>
+    </div>
+    </br>
+  </br>
+  </div>
+
+
+
+
+{% endblock %}

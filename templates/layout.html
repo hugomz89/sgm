@@ -1,0 +1,461 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% load static %}
+{% block jsonld_base %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "SGM App V2.0",
+  "url": "https://hugom89.pythonanywhere.com/",
+  "publisher": {
+    "@type": "Organización",
+    "name": "SGM"
+  }
+}
+</script>
+{% endblock %}
+
+{% block contenedor %}
+<div
+  id="toast-container"
+  class="toast-container position-fixed top-0 end-0 p-3"
+  style="z-index: 1100;"
+></div>
+<div class="d-flex align-items-center w-100 px-3 titulo">
+
+  <div class="d-flex align-items-center">
+      <button id="toggleSidebar" class="btn btn-danger">
+          <i class="fa fa-bars pe-8" aria-hidden="true"></i>
+      </button>
+      <span style="padding-left:10px">SGM</span>
+  </div>
+
+  <div class="d-flex align-items-center ms-auto" style="margin-right:30px;">
+    <a href="{% url 'listar' %}" class="position-relative"style="margin-right:50px;">
+        <i class="bi bi-bell"></i>
+        <span
+            id="notif-badge"
+            class="position-absolute top-0 start-200 translate-middle badge rounded-pill bg-danger"
+            style="display:none;"
+        >
+            0
+        </span>
+    </a>
+
+      {% if user.is_authenticated %}
+          <i class="fa-solid fa-user me-2 iconuser pos"></i>
+          <span style="font-size:16px;padding-right:20px;">Hola {{ user.username }} </span>
+          <i class="fa-solid fa-gear fa-spin"></i>
+          <a href="/usuarios/registro" class="btn" style="color:white">Perfil</a>
+          <a href="/usuarios/logout" class="btn" style="color:white">Salir</a>
+      {% else %}
+          <i class="fa-solid fa-gear fa-spin"></i>
+          <a href="/usuarios/login" class="btn btn-custom" style="color:white">Login</a>
+          <a href="/usuarios/registro" class="btn btn-custom" style="color:white">Registro</a>
+      {% endif %}
+  </div>
+
+</div>
+
+
+
+  <div class="d-flex">
+
+    <nav id="sidebar" class="col-12 col-md-2 navestilo">
+
+        <ul class="nav flex-column">
+            <li class="nav-item">
+              <a class="nav-link active color2" aria-current="page" href="{% url 'home' %}">
+                <i class="fa fa-home pe-4" aria-hidden="true" style="color:white"></i><span>Home</span></a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link color2" href="{% url 'indicadores' %}">
+                  <i class="fa fa-list-alt pe-4" aria-hidden="true"style="color:white"></i><span>Indicadores</span></a>
+            </li>
+{% if perms.activos.view_activo %}
+            <li class="nav-item">
+              <a class="nav-link color2" data-bs-toggle="collapse" href="#submenu1" role="button" aria-expanded="false" aria-controls="submenu1">
+                <i class="fa fa-desktop pe-4" aria-hidden="true"style="color:white"></i><span>Activos</span>
+              </a>
+                <div class="collapse" id="submenu1">
+                  <ul class="nav flex-column ms-3">
+                    <li><a class="dropdown-item colorli" href="{% url 'activos' %}">
+                      <i class="fa fa-circle icon pe-3" aria-hidden="true"></i>Listado de activos</a></li>
+                    <li><a class="dropdown-item colorli" href="{% url 'celdas' %}">
+                      <i class="fa fa-circle icon pe-3" aria-hidden="true"></i>Celdas</a></li>
+                    <li><a class="dropdown-item colorli" href="{% url 'sectores' %}">
+                      <i class="fa fa-circle icon pe-3" aria-hidden="true"></i>Sectores</a></li>
+                    <li><a class="dropdown-item colorli" href="{% url 'agrupador' %}">
+                      <i class="fa fa-circle icon pe-3" aria-hidden="true"></i>Agrupador</a></li>
+                    <li><a class="dropdown-item colorli" href="{% url 'ficharepuesto' %}">
+                      <i class="fa fa-circle icon pe-3" aria-hidden="true"></i>Ficha de repuestos</a></li>
+                    <li><a class="dropdown-item colorli" href="{% url 'historial_activos' %}">
+                      <i class="fa fa-circle icon pe-3" aria-hidden="true"></i>Logs</a></li>
+                    <li><a class="dropdown-item colorli" href="{% url 'indicadores' %}">
+                      <i class="fa fa-circle icon pe-3" aria-hidden="true"></i>Indicadores</a></li>
+                </ul>
+              </div>                 
+            </li>
+      {% endif %}
+      {% if perms.repuestos.view_repuestos %}
+            <li class="nav-item">
+              <a class="nav-link color2" data-bs-toggle="collapse" href="#submenu2" role="button" aria-expanded="false" aria-controls="submenu2">
+                <i class="fa fa-shopping-cart pe-4" aria-hidden="true"style="color:white"></i><span>Almacén</span>
+              </a>
+                <div class="collapse" id="submenu2">
+                  <ul class="nav flex-column ms-3">
+                    <li><a class="dropdown-item colorli" href="{% url 'tienda' %}">
+                      <i class="fa fa-circle icon pe-3" aria-hidden="true"></i>Tienda</a></li>
+                    <li><a class="dropdown-item colorli" href="{% url 'repuesto' %}">
+                      <i class="fa fa-circle icon pe-3" aria-hidden="true"></i>Listado de repuestos</a></li>
+                    <li><a class="dropdown-item colorli" href="{% url 'stock' %}">
+                      <i class="fa fa-circle icon pe-3" aria-hidden="true"></i>Movimientos de Stock</a></li>
+                    <li><a class="dropdown-item colorli" href="{% url 'tiporep' %}">
+                      <i class="fa fa-circle icon pe-3" aria-hidden="true"></i>Tipo de repuesto</a></li>
+                    <li><a class="dropdown-item colorli" href="{% url 'compras' %}">
+                      <i class="fa fa-circle icon pe-3" aria-hidden="true"></i>Gestión de compras</a></li>
+                    <li><a class="dropdown-item colorli" href="{% url 'unidades' %}">
+                      <i class="fa fa-circle icon pe-3" aria-hidden="true"></i>Unidades</a></li>
+                    <li><a class="dropdown-item colorli" href="{% url 'proveedores' %}">
+                      <i class="fa fa-circle icon pe-3" aria-hidden="true"></i>Proveedores</a></li>
+                    <li><a class="dropdown-item colorli" href="{% url 'indicadores_rep' %}">
+                      <i class="fa fa-circle icon pe-3" aria-hidden="true"></i>Indicadores</a></li>
+                  </ul>
+                </div>                 
+            </li>
+      {% endif %}
+      {% if perms.preventivo.view_preventivo %}
+            <li class="nav-item">
+              <a class="nav-link color2" data-bs-toggle="collapse" href="#submenu3" role="button" aria-expanded="false" aria-controls="submenu3">
+                <i class="fa fa-list-ol pe-4" aria-hidden="true"style="color:white"></i><span>M.Preventivo</span>
+              </a>
+              <div class="collapse" id="submenu3">
+                <ul class="nav flex-column ms-3">
+
+                  <li><a class="dropdown-item colorli" href="{% url 'frecuencia' %}">
+                    <i class="fa fa-circle icon pe-3" aria-hidden="true"></i>Frecuencia</a></li>
+                  <li><a class="dropdown-item colorli" href="{% url 'planmp' %}">
+                    <i class="fa fa-circle icon pe-3" aria-hidden="true"></i>Plan General MP</a></li>               
+                </ul>
+              </div>   
+            </li>
+                  {% endif %}
+      {% if perms.programadas.view_ordenprog %}
+            <li class="nav-item">
+              <a class="nav-link color2" data-bs-toggle="collapse" href="#submenu4" role="button" aria-expanded="false" aria-controls="submenu4">
+                <i class="fa fa-check-to-slot pe-4" aria-hidden="true"style="color:white"></i><span>OT mantenimiento</span>
+              </a>
+              <div class="collapse" id="submenu4">
+                <ul class="nav flex-column ms-3">
+                  <li><a class="dropdown-item colorli" href="{% url 'ordenesprog' %}">
+                    <i class="fa fa-circle icon pe-3" aria-hidden="true"></i>Órdenes programadas</a></li>         
+                </ul>
+                <ul class="nav flex-column ms-3">
+                  <li><a class="dropdown-item colorli" href="#">
+                    <i class="fa fa-circle icon pe-3" aria-hidden="true"></i>OT por Colaborador</a></li>          
+                </ul>                
+                <ul class="nav flex-column ms-3">
+                  <li><a class="dropdown-item colorli" href="{% url 'origen' %}">
+                    <i class="fa fa-circle icon pe-3" aria-hidden="true"></i>Origen</a></li>          
+                </ul>
+              </div>   
+            </li>
+                {% endif %}
+      {% if perms.mantenimiento.view_correctivo %}
+            <li class="nav-item">
+              <a class="nav-link color2" data-bs-toggle="collapse" href="#submenu5" role="button" aria-expanded="false" aria-controls="submenu5">
+                <i class="fa fa-wrench pe-4" aria-hidden="true"style="color:white"></i><span>M.Correctivo</span>
+              </a>
+              <div class="collapse" id="submenu5">
+                <ul class="nav flex-column ms-3">
+                  <li><a class="dropdown-item colorli" href="{% url 'correctivo' %}">
+                    <i class="fa fa-circle icon pe-3" aria-hidden="true"></i>Solicitudes MC</a></li>       
+                  <li><a class="dropdown-item colorli" href="{% url 'motivofalla' %}">
+                    <i class="fa fa-circle icon pe-3" aria-hidden="true"></i>Motivos de falla</a></li>        
+                  <li><a class="dropdown-item colorli" href="#">
+                    <i class="fa fa-circle icon pe-3" aria-hidden="true"></i>Alarmas</a></li> 
+                </ul>
+              </div>   
+            </li>
+            <li class="nav-item">
+                <a class="nav-link color2" href="#">
+                  <i class="fa fa-list-alt pe-4" aria-hidden="true"style="color:white"></i><span>TPM</span></a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link color2" data-bs-toggle="collapse" href="#submenu6" role="button" aria-expanded="false" aria-controls="submenu6">
+                <i class="fa fa-plus-circle pe-4" aria-hidden="true"style="color:white"></i><span>Varios</span>
+              </a>
+              <div class="collapse" id="submenu6">
+                <ul class="nav flex-column ms-3">
+                  <li><a class="dropdown-item colorli" href="{% url 'colaboradores' %}">
+                    <i class="fa fa-circle icon pe-3" aria-hidden="true"></i><span>Colaboradores</span></a></li>
+                  <li><a class="dropdown-item colorli" href="{% url 'turnos' %}">
+                    <i class="fa fa-circle icon pe-3" aria-hidden="true"></i><span>Turnos</span></a></li>
+                </ul>
+              </div> 
+            </li>  
+                            {% endif %}
+      {% if perms.notificaciones.view_notification %}
+            <li class="nav-item">
+              <a class="nav-link color2" data-bs-toggle="collapse" href="#submenu7" role="button" aria-expanded="false" aria-controls="submenu7">
+                <i class="fa fa-commenting pe-4" aria-hidden="true"></i><span>Chat</span>
+              </a>
+                <div class="collapse" id="submenu7">
+                  <ul class="nav flex-column ms-3">
+                    <li><a class="dropdown-item colorli" href="{% url 'listar' %}">
+                      <i class="fa fa-circle icon pe-4" aria-hidden="true"></i><span>Mensajes</span></a></li>
+                  </ul>
+                </div>                 
+            </li>
+                {% endif %}
+      {% if perms.mantenimiento.view_matriz_gut %}
+            <li class="nav-item">
+              <a class="nav-link color2" data-bs-toggle="collapse" href="#submenu8" role="button" aria-expanded="false" aria-controls="submenu8">
+                <i class="fa fa-grid pe-4" aria-hidden="true"></i><span>Matriz GUT</span>
+              </a>
+                <div class="collapse" id="submenu8">
+                  <ul class="nav flex-column ms-3">
+                    <li><a class="dropdown-item colorli" href="{% url 'matrizgut' %}">
+                      <i class="fa fa-circle icon pe-4" aria-hidden="true"></i><span>Matriz</span></a></li>
+                  </ul>
+                  <ul class="nav flex-column ms-3">
+                    <li><a class="dropdown-item colorli" href="{% url 'gravedad' %}">
+                      <i class="fa fa-circle icon pe-4" aria-hidden="true"></i><span>Gravedad</span></a></li>
+                  </ul>
+                  <ul class="nav flex-column ms-3">
+                    <li><a class="dropdown-item colorli" href="{% url 'urgencia' %}">
+                      <i class="fa fa-circle icon pe-4" aria-hidden="true"></i><span>Urgencia</span></a></li>
+                  </ul>
+                  <ul class="nav flex-column ms-3">
+                    <li><a class="dropdown-item colorli" href="{% url 'tendencia' %}">
+                      <i class="fa fa-circle icon pe-4" aria-hidden="true"></i><span>Tendencia</span></a></li>
+                  </ul>
+                  <ul class="nav flex-column ms-3">
+                    <li><a class="dropdown-item colorli" href="{% url 'accion' %}">
+                      <i class="fa fa-circle icon pe-4" aria-hidden="true"></i><span>Acciones</span></a></li>
+                  </ul>
+                  <ul class="nav flex-column ms-3">
+                    <li><a class="dropdown-item colorli" href="{% url 'planaccion' %}">
+                      <i class="fa fa-circle icon pe-4" aria-hidden="true"></i><span>Plan de acción</span></a></li>
+                  </ul>
+                </div>                 
+            </li>
+                            {% endif %}
+          </ul>
+    </nav>
+    <div id="mainContent" class="principal flex-grow-1">
+      <section class="seccion">
+        {% block index %} {% endblock %}
+        {% if user.groups.all %}
+          {% block activos %}{% endblock %}
+          {% block repuestos %}{% endblock %}
+          {% block preventivo %}{% endblock %}
+          {% block chat %}{% endblock %}
+          {% block varios %}{% endblock %}
+          {% block presentacion %}{% endblock %}
+          {% block gut %}{% endblock %}
+          {% endif %}
+          {% block usuarios %}{% endblock %}
+          {% block contacto %}{% endblock %}
+          {% block correctivo %}{% endblock %}
+      </section>
+  </div>
+  </div>
+
+
+
+<footer>
+  <div class="d-flex align-items-center justify-content-center gap-3 colorlifooter" style="height:60px;">
+      <a class="colorfoot" style="text-decoration: none;font-weight:bold" href="#">SGM App V2.0</a> 
+      <a class="colorfoot" href="{% url 'contacto' %}">Contacto</a>
+      <a class="colorfoot" href="{% url 'preguntas_frecuentes' %}">Preguntas frecuentes</a>
+      <a class="colorfoot" href="#">Términos</a>
+      <a class="colorfoot" href="#">Privacidad</a>
+
+  </div>
+</footer>
+
+{% endblock %}
+{% block javascript %}
+<script>
+  const sidebar = document.getElementById('sidebar');
+  const main = document.getElementById('mainContent');
+  const btn = document.getElementById('toggleSidebar');
+  
+
+  const submenuIDs = ['submenu1','submenu2','submenu3','submenu4','submenu5','submenu6'];
+  
+  let autoCloseTimer;
+  
+  function cerrarSubmenus() {
+      submenuIDs.forEach(id => {
+          const submenu = document.getElementById(id);
+          if(submenu && submenu.classList.contains('show')){
+              submenu.classList.remove('show');
+          }
+      });
+  }
+
+  function iniciarAutoCierre() {
+      clearTimeout(autoCloseTimer);
+      autoCloseTimer = setTimeout(() => {
+          sidebar.classList.add('sidebar-collapsed');
+          main.classList.add('main-expanded');
+          cerrarSubmenus();
+      }, 15000); 
+  }
+  
+ 
+  function expandirSidebarSiContraido() {
+      if(sidebar.classList.contains('sidebar-collapsed') || sidebar.classList.contains('sidebar-hidden')){
+          sidebar.classList.remove('sidebar-collapsed', 'sidebar-hidden');
+          main.classList.remove('main-expanded');
+          iniciarAutoCierre();
+          return true; 
+      }
+      return false;
+  }
+  
+ 
+  btn.addEventListener('click', () => {
+      if(sidebar.classList.contains('sidebar-collapsed') || sidebar.classList.contains('sidebar-hidden')){
+          sidebar.classList.remove('sidebar-collapsed','sidebar-hidden');
+          main.classList.remove('main-expanded');
+          iniciarAutoCierre();
+      } else {
+          
+          sidebar.classList.add('sidebar-collapsed');
+          main.classList.add('main-expanded');
+          clearTimeout(autoCloseTimer);
+          cerrarSubmenus();
+      }
+  });
+  
+  document.querySelectorAll('#sidebar > ul > li > a:not([data-bs-toggle])').forEach(link => {
+      link.addEventListener('click', () => {
+          expandirSidebarSiContraido();
+      });
+  });
+  
+  document.querySelectorAll('#sidebar > ul > li > a[data-bs-toggle="collapse"]').forEach(link => {
+    link.addEventListener('click', function(e) {
+        const targetID = link.getAttribute('href').substring(1);
+        const submenu = document.getElementById(targetID);
+
+        const wasCollapsed = sidebar.classList.contains('sidebar-collapsed') || sidebar.classList.contains('sidebar-hidden');
+
+        if(wasCollapsed){
+            e.preventDefault(); 
+            sidebar.classList.remove('sidebar-collapsed','sidebar-hidden');
+            main.classList.remove('main-expanded');
+            iniciarAutoCierre();
+
+            const onTransitionEnd = () => {
+                submenu.classList.add('show'); 
+                sidebar.removeEventListener('transitionend', onTransitionEnd);
+            };
+            sidebar.addEventListener('transitionend', onTransitionEnd);
+        }
+
+    });
+});
+
+
+  document.addEventListener("DOMContentLoaded", () => {
+      sidebar.classList.add("sidebar-collapsed");
+      main.classList.add("main-expanded");
+  });
+
+
+  document.addEventListener('DOMContentLoaded', function () {
+    const btn = document.getElementById('toggleFiltros');
+    const filtros = document.querySelectorAll('.filtro-input');
+
+    let visible = false;
+
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      visible = !visible;
+
+      filtros.forEach(f => {
+        f.style.display = visible ? 'block' : 'none';
+      });
+    });
+  });
+
+
+
+
+
+setInterval(() => {
+    fetch('/notificaciones/poll/')
+        .then(r => r.json())
+        .then(data => {
+            data.forEach(n => {
+                showToast(n.title, n.message);
+            });
+
+            if (data.length > 0) {
+                updateBadge(data.length);
+            }
+        });
+}, 15000);
+
+
+function showToast(title, message) {
+    const container = document.getElementById("toast-container");
+
+    const toastEl = document.createElement("div");
+    toastEl.className = "toast align-items-center text-bg-primary border-0";
+    toastEl.setAttribute("role", "alert");
+    toastEl.setAttribute("aria-live", "assertive");
+    toastEl.setAttribute("aria-atomic", "true");
+
+    toastEl.innerHTML = `
+        <div class="d-flex">
+            <div class="toast-body">
+                <strong>${title}</strong><br>
+                ${message}
+            </div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+        </div>
+    `;
+
+    container.appendChild(toastEl);
+
+    const toast = new bootstrap.Toast(toastEl, { delay: 5000 });
+    toast.show();
+
+    toastEl.addEventListener('hidden.bs.toast', () => {
+        toastEl.remove();
+    });
+}
+
+
+
+function updateBadge(count) {
+    const badge = document.getElementById("notif-badge");
+
+    if (count > 0) {
+        badge.innerText = count;
+        badge.style.display = "inline-block";
+    } else {
+        badge.style.display = "none";
+    }
+}
+
+fetch('/notificaciones/poll/')
+    .then(r => r.json())
+    .then(data => {
+        updateBadge(data.length);
+    });
+
+
+
+  </script>
+ 
+{% endblock %}
+
+{% block javascript5 %}
+{% endblock %}

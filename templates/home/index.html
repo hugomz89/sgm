@@ -1,0 +1,47 @@
+{% extends "layout.html" %}
+{% load i18n %}
+{% load static %}
+{% block jsonld_page %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "item": {"@id": "/", "name": "Home"}
+    }
+  ]
+}
+</script>
+{% endblock %}
+{% block index %}   
+
+<div class="hero-card">
+
+  <i class="fa-solid fa-gears hero-floating-icon"></i>
+
+  <div class="frase sgm-text">
+      SGM
+      <i class="fa-solid fa-wrench" style="margin-left: 8px;"></i>
+      <span class="shine"></span>
+  </div>
+
+  <div class="frase subtitulo-card">
+      Sistema de Gestión de Mantenimiento
+  </div>
+
+  <div class="frase frase-desc">
+      Optimiza tus procesos de mantenimiento con reportes, estadísticas y gestión centralizada
+  </div>
+<br>
+</div>
+
+
+{% endblock %} 
+{% block javascript5 %}
+
+<script type="text/javascript" src="{% static 'js/main.js' %}"></script>
+
+{% endblock %}

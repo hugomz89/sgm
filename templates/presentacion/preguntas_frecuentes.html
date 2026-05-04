@@ -1,0 +1,19 @@
+{% extends "layout.html" %}
+{% block title %}PREGUNTAS FRECUENTES{% endblock %}
+{% load i18n %}
+{% load static %}
+{% block presentacion %}   
+<div class="cardTabla">
+<div class="container">
+    <div class="row">
+        <div class="col-12" style="padding-top:70px; padding-bottom: 70px;">
+            {% for pregunta in preguntas %}
+                <h1>{{pregunta.pregunta}}</h1>
+                <p>{{pregunta.descripcion}}</p>
+                {{pregunta.contenido|safe}}
+            {%endfor%}
+        </div>
+    </div>
+</div>
+</div>
+{% endblock %}

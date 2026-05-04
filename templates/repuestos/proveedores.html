@@ -1,0 +1,50 @@
+{% extends "layout.html" %}
+{% block title %}PROVEEDORES{% endblock %}
+{% load i18n %}
+{% load static %}
+{% block repuestos %}  
+<div style="display:flex;justify-content: flex-end;gap:10px;">
+  <a type="button"  href="{% url 'add_proveedor' %}" onclick=""><i class="fa fa-plus-square iconadd" aria-hidden="true"></i></a>
+  <a type="button"  href="#" onclick=""><i class="fa fa-trash iconsub" aria-hidden="true"></i></a>
+</div>
+  </br>
+<div class="cardTabla">
+  <h3>Proveedores</h3>
+  <div class="tabla-wrapper">
+  <table>
+    <thead>
+      <tr>
+        <th>Proveedores</th>
+        <th>Razon social</th>
+        <th>CUIT</th>
+        <th>Contacto</th>
+        <th>Teléfono 1</th>
+        <th>Teléfono 2</th>
+        <th>Email 1</th>
+        <th>Email 2</th>
+        <th>Observaciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for proveedor in proveedores %}
+      <tr>
+        <td>{{ proveedor.proveedor }}</td>
+        <td>{{ proveedor.razonsocial }}</td>
+        <td>{{ proveedor.cuit }}</td>
+        <td>{{ proveedor.contacto }}</td>
+        <td>{{ proveedor.telefono1 }}</td>
+        <td>{{ proveedor.telefono2 }}</td>
+        <td>{{ proveedor.email1 }}</td>
+        <td>{{ proveedor.email2 }}</td>
+        <td>{{ proveedor.observaciones }}</td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="9">No hay celdas.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+</br>
+</br>
+</div>
+{% endblock %}   

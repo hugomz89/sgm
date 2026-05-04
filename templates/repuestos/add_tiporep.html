@@ -1,0 +1,19 @@
+{% extends "layout.html" %}
+{% load i18n %}
+{% load static %}
+{% block repuestos %}   
+<div class="cardTabla formtiporep">
+    <h3>Agregar tipo de repuesto </h3>
+    <br>
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit">Guardar</button>
+    </form>
+        <br>
+    
+    <a class="btn btn-dark btnLogin" href="{% url 'tiporep' %}">Volver</a>
+        <br>
+</div>
+{% endblock %}

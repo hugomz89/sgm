@@ -1,0 +1,420 @@
+:root {
+    /* Fondos base */
+    --fondo-base: #0A0B12;
+    --fondo-panel: #1C1E28;
+    --fondo-grafito: #131923;
+
+    /* Gradientes profundizados */
+    --grad-1a: #0E0C18;
+    --grad-1b: #1E1B2E;
+    --grad-1c: #34243B;
+
+    --grad-2a: #151B26;
+    --grad-2b: #22263A;
+    --grad-2c: #353A52;
+
+    /* Acentos */
+    --acento: #C92A3D;
+    --acento-oscuro: #8E1322;
+    --acento-suave: #B53A41;
+    --acento-footer:#011b4e;
+
+    --acento-frio: #3A6FF7;
+    --acento-frio-suave: rgba(58, 111, 247, 0.25);
+
+    /* Texto */
+    --texto: #F1F0F5;
+    --texto-light: #D3D2D8;
+    --texto-mid: #A1A1AA;
+
+    /* Bordes y sombras */
+    --borde-metal: rgba(255, 255, 255, 0.07);
+    --sombra-roja: rgba(201, 42, 61, 0.45);
+    --sombra-fria: rgba(58, 111, 247, 0.35);
+}
+
+body {
+    background: var(--fondo-base);
+    color: var(--texto);
+    font-family: 'Inter', sans-serif !important;
+}
+
+h3, th, span {
+    font-family: 'Poppins', sans-serif !important;
+}
+
+/* =========================
+   NAVBAR / TITULO
+========================= */
+
+.titulo {
+    height: 100px;
+    background: linear-gradient(90deg, var(--grad-1a), var(--grad-1b), var(--grad-1c));
+    color: var(--texto);
+    font-size: 2.2rem;
+    border-top: 10px solid var(--texto);
+}
+
+.navestilo {
+    padding-top: 20px;
+    min-height: 82vh !important;
+    background: linear-gradient(90deg, var(--fondo-panel), var(--fondo-grafito));
+}
+
+.colorli {
+    color: var(--texto-light) !important;
+    padding: 5px 25px !important;
+    font-size: 13px !important;
+}
+
+.colorli:hover {
+    background-color: var(--acento);
+    color: white !important;
+    font-weight: bold;
+}
+
+.colorlifooter:hover {
+    color: white !important;
+    font-weight: bold;
+}
+
+.color2 {
+    padding-left: 25px !important;
+    font-size: 16px !important;
+    color: var(--texto) !important;
+}
+
+.color2:hover {
+    background-color: var(--acento) !important;
+    font-weight: bold !important;
+}
+
+/* =========================
+   SECCION
+========================= */
+
+/* SECCION */
+.seccion{
+    background-color: var(--fondo-panel);
+    padding-top:10px;
+}
+
+.seccion {
+    position: relative;
+    height: 100%;
+    padding: 30px;
+    padding-top: 10px;
+    margin: 0;
+    background: #060000; /* color base por si la imagen no carga */
+    overflow: hidden;
+    padding-bottom: 20px !important; /* antes era mucho mayor por default */
+    
+}
+
+/* Fondo con imagen industrial */
+.seccion::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("/media/img/industrial.png"); /* Cambia por tu ruta correcta */
+    background-size: cover;
+    background-position: center;
+    opacity: 1.0; /* Ajusta aquí la intensidad */
+    z-index: 0;
+}
+
+/* Para que el contenido quede arriba del fondo */
+.seccion > * {
+    position: relative;
+    z-index: 1;
+}
+/* =========================
+   TABLAS
+========================= */
+
+.cardTabla {
+    background: linear-gradient(145deg, var(--grad-2a), var(--grad-2b), var(--grad-2c));
+    border-radius: 30px;
+    padding: 30px;
+    width: 98%;
+    margin: 0 auto;
+    border: 1px solid var(--borde-metal);
+    box-shadow:
+        0 0 15px var(--sombra-roja),
+        inset 0 0 10px var(--borde-metal);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.cardTabla:hover {
+    transform: translateY(-3px);
+    box-shadow:
+        0 0 20px var(--acento),
+        inset 0 0 12px var(--borde-metal);
+}
+
+.cardTabla h3 {
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.cardTabla table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.cardTabla th {
+    background: var(--fondo-grafito);
+    padding: 12px;
+    border-bottom: 2px solid var(--acento);
+}
+
+.cardTabla td {
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.03);
+    border-bottom: 1px solid var(--borde-metal);
+    transition: background 0.2s ease;
+}
+
+.cardTabla tr:hover td {
+    background: rgba(201, 42, 61, 0.2);
+}
+
+/* =========================
+   HERO CARD
+========================= */
+
+.hero-card {
+    width: 90%;
+    max-width: 1100px;
+    margin: 10px auto 60px;
+    padding: 60px 20px;
+    text-align: center;
+
+    background: linear-gradient(
+        160deg,
+        #1b1f33 0%,
+        #2a1d2f 35%,
+        #3a1f2a 65%,
+        #1c2238 100%
+    );
+
+    border-radius: 32px;
+    border: 1px solid rgba(255,255,255,0.15);
+
+    box-shadow:
+        0 15px 45px rgba(0,0,0,0.6),
+        0 0 35px rgba(201, 42, 61, 0.35),
+        0 0 25px rgba(58, 111, 247, 0.25),
+        inset 0 0 18px rgba(255,255,255,0.08);
+
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(6px);
+}
+
+.hero-card::before {
+    content: "";
+    position: absolute;
+    inset: -40%;
+    background: radial-gradient(
+        circle at 50% 50%,
+        rgba(201, 42, 61, 0.18),
+        rgba(58, 111, 247, 0.12),
+        transparent 70%
+    );
+    animation: heroGlow 14s linear infinite;
+    z-index: 0;
+}
+
+@keyframes heroGlow {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
+
+.hero-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(255,255,255,0.04),
+        transparent
+    );
+    pointer-events: none;
+}
+
+.hero-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* =========================
+   TEXTO HERO (FIX DEFINITIVO)
+========================= */
+
+.frase {
+    letter-spacing: 0.8px;
+}
+
+/* Texto base */
+.sgm-text {
+    position: relative;
+    font-size: 68px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: #ffffff;
+}
+
+/* Gradiente estable */
+.sgm-text::before {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        90deg,
+        #ffffff,
+        #ff6a6a,
+        #c92a3d
+    );
+
+    background-size: 200% 200%;
+    animation: gradientMove 6s ease infinite;
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes gradientMove {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Subtítulo */
+.subtitulo-card {
+    font-size: 42px !important;
+    font-weight: 600;
+    color: #9fb5ff;
+    text-shadow: 0 0 12px rgba(58,111,247,0.4);
+}
+
+/* Descripción */
+.frase-desc {
+    margin-top: 22px;
+    font-size: 28px !important;
+    color: var(--texto-light);
+    line-height: 1.5;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Icono flotante */
+.hero-floating-icon {
+    position: absolute;
+    top: -40px;
+    right: -20px;
+    font-size: 140px;
+    color: rgba(255,255,255,0.08);
+    z-index: -1;
+    pointer-events: none;
+    text-shadow: 0 0 20px rgba(255,255,255,0.05);
+}
+
+
+
+
+/* SIDEBAR COLLAPSE */
+
+
+
+/* Evitar parpadeo de submenús mientras el sidebar está colapsado */
+.sidebar-collapsed .collapse {
+    display: none !important; /* no mostrar submenús cuando el sidebar es estrecho */
+}
+
+/* Mantener transición de ancho del sidebar */
+#sidebar {
+    width: 250px;
+    transition: width 0.3s ease;
+}
+
+.sidebar-collapsed {
+    width: 60px !important;
+    overflow: hidden;
+}
+
+.sidebar-collapsed .nav-link span {
+    display: none;
+}
+
+
+.login{
+    width:40%;margin-top:80px;
+}
+.btnLogin{
+    border-style: solid;
+    border-width: 1px;
+    border-color: #EDECF1;
+    width:150px;
+    display:flex;
+    margin:0 auto;
+    justify-content: center;
+}
+.colorfoot{
+    color:white !important;
+    font-size: 14px !important;
+}
+.consulta{
+    width:60%;
+}
+.ayuda{
+    color:#f6f7f8 !important;
+}
+
+.formagrupador,
+.formsector,
+.formcelda,
+.formfrecuencia,
+.formunidad,
+.formroles,
+.formVerRep,
+.formturnos,
+.formtiporep{
+    width: 40%;
+}
+.formactivos,
+.formproveedor{
+    width: 40%;
+}
+
+.formrepuesto,
+.formplanmp {
+    width: 70%;
+}
+
+
+.filtro-input {
+  display: none;
+  margin-top: 4px;
+}
+
+.tabla-filtros th {
+  vertical-align: top;
+}
+
+.tabla-filtros input,
+.tabla-filtros select {
+  width: 100%;
+  font-size: 12px;
+  padding: 4px;
+  border-radius: 4px;
+}
+.grafico-container {
+    height: 70vh !important;
+}

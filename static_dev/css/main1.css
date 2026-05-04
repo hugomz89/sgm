@@ -1,0 +1,238 @@
+/* =================== TIPOGRAFÍAS =================== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700&display=swap');
+
+/* Tipografía global */
+body, div, a, td, th, p, span, li {
+    font-family: 'Inter', sans-serif;
+}
+
+/* Títulos */
+h1, h2, h3, h4, h5, h6,
+.cardTabla h3,
+.cardTabla th,
+.titulo {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+}
+
+/* =================== TABLA =================== */
+table { 
+    border-collapse: collapse; 
+    width: 90%;
+    max-width: 90%; 
+    padding:20px;
+}
+
+th, td {
+    color: azure; 
+    border: 1px solid #655b71; 
+    padding: 8px; 
+    text-align: left; 
+}
+
+th { 
+    background-color:rgba(4, 8, 23, 0.95);
+    color: azure;
+}
+
+/* Miniaturas */
+img.thumb { 
+    max-height: 80px; 
+    max-width: 120px; 
+    object-fit: cover; 
+}
+
+/* =================== LAYOUT GENERAL =================== */
+
+h3 {
+    color:rgb(255, 255, 255);
+    font-weight: bold;
+    padding-left: 60px;
+}
+
+.navestilo{
+    padding-top: 20px;
+    min-height:90vh !important;
+    background: linear-gradient(90deg, rgb(12, 5, 12) 0%, rgb(19, 7, 20) 71%, rgb(17, 1, 12) 100%);
+}
+
+.principal{
+    margin:0px;
+    padding:0px;
+}
+
+.titulo{
+    height: 100px;
+    background: linear-gradient(90deg, rgb(25, 7, 29) 0%, rgb(41, 14, 41) 71%, rgb(123, 10, 98) 100%);
+    color:white;
+    font-size:2.2rem;
+    border-top: 10px solid white;
+}
+
+.seccion{
+    height:100%;
+    background-color: #060000;
+    padding: 30px;
+    margin:0px;
+    padding-top:10px;
+}
+
+.seccion table {
+    margin: 0 auto;
+}
+
+.tabla-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    display: block;
+    text-align: center;
+    padding-bottom: 10px;
+}
+
+.tabla-wrapper table {
+    margin: 0 auto;
+    display: inline-table;
+}
+
+footer{
+    height: 10vh;
+    background: linear-gradient(90deg, rgb(0, 0, 0) 0%, rgb(18, 12, 19) 71%, rgb(24, 23, 24) 100%);
+}
+
+/* =================== LINKS SIDEBAR =================== */
+
+.colorli{
+    color:white;
+    padding:5px 0 5px 12px;
+    font-size:13px;
+}
+
+.color2{
+    padding-left:25px;
+    font-size:16px;
+    color:white;
+}
+
+.color2:hover,
+.colorli:hover{
+    background-color:rgba(255, 32, 69, 0.6);
+    color:white;
+    font-weight: bold;
+}
+
+/* =================== ICONOS =================== */
+
+.icon{ font-size: 9px; padding-right:10px; }
+
+.iconadd{
+    font-size: 35px;
+    color:white;
+}
+
+.iconuser{
+    font-size: 20px;
+    color:white;
+}
+
+.msguser{
+    font-size: 20px;
+    background-color: rgb(7, 0, 2);
+    padding:10px 15px;
+    border-radius: 20px;
+}
+
+.iconsub{
+    font-size: 35px;
+    color: rgb(192, 13, 55);
+}
+
+/* =================== HERO =================== */
+
+.hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;  
+    object-position: left;
+    opacity: 0.1;
+}
+
+/* =================== CARD TABLA MODERNA =================== */
+
+.cardTabla{
+    background: linear-gradient(
+        145deg,
+        rgba(19, 7, 20, 0.94) 0%,
+        rgba(41, 14, 41, 0.95) 50%,
+        rgba(123, 10, 98, 0.9) 100%
+    );
+    border-radius: 30px;
+    padding: 30px;
+    width: 98%;
+    margin: 0 auto;
+    box-shadow: 0 0 15px rgba(255, 32, 69, 0.4),
+                inset 0 0 10px rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.cardTabla:hover{
+    transform: translateY(-3px);
+    box-shadow: 0 0 18px rgba(255, 32, 69, 0.55),
+                inset 0 0 12px rgba(255, 255, 255, 0.10);
+}
+
+.cardTabla h3{
+    color: #ffffff;
+    font-size: 26px;
+    margin-bottom: 18px;
+    letter-spacing: 1px;
+}
+
+.cardTabla table { width: 100%; }
+
+.cardTabla th {
+    background: rgba(5, 0, 18, 0.85);
+    color: #fff;
+    padding: 12px;
+    font-size: 14px;
+    letter-spacing: .5px;
+    border-bottom: 2px solid rgba(255, 32, 69, 0.6);
+}
+
+.cardTabla td {
+    padding: 10px 8px;
+    color: rgb(238, 236, 240);
+    background: rgba(0, 0, 0, 0.25);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.cardTabla tr:hover td {
+    background: rgba(255, 32, 69, 0.15);
+}
+
+.cardTabla img.thumb {
+    max-height: 70px;
+    max-width: 100px;
+    border-radius: 10px;
+    box-shadow: 0 0 8px rgba(255, 32, 69, 0.45);
+    transition: transform .2s;
+}
+
+.cardTabla img.thumb:hover {
+    transform: scale(1.08);
+}
+
+/* =================== SIDEBAR =================== */
+
+.sidebar-collapsed .nav-link span { display: none; }
+
+.sidebar-collapsed {
+    width: 60px !important;
+    overflow: hidden;
+    transition: width .3s ease;
+}
+
+#sidebar {
+    width: 250px;
+    transition: width .3s ease;
+}

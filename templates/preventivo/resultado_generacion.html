@@ -1,0 +1,9 @@
+<h1>Resultado de la generación de órdenes</h1>
+
+<ul>
+    {% for r in resultados %}
+        <li>{{ r }}</li>
+    {% endfor %}
+</ul>
+
+<a href="{% url 'ordenesmp' %}">Volver a la lista de órdenes</a>

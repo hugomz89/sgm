@@ -1,0 +1,19 @@
+
+{% extends "layout.html" %}
+{% load i18n %}
+{% load static %}
+{% block activos %}  
+
+<div class="cardTabla formactivos">
+    <h3>Editar activo</h3>
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn btn-primary btnLogin" type="submit">Guardar</button>
+    </form>
+    <br>
+    <a class="btn btn-dark btnLogin" href="{% url 'activos' %}">Volver</a>
+</div>
+
+{% endblock %}

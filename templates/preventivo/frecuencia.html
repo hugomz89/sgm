@@ -1,0 +1,40 @@
+{% extends "layout.html" %}
+{% block title %}FRECUENCIA{% endblock %}
+{% load i18n %}
+{% load static %}
+{% block preventivo %}   
+
+  <div style="display:flex;justify-content: flex-end;gap:10px;">
+    <a type="button"  href="{% url 'add_frecuencia' %}" onclick=""><i class="fa fa-plus-square iconadd" aria-hidden="true"></i></a>
+    <a type="button"  href="#" onclick=""><i class="fa fa-trash iconsub" aria-hidden="true"></i></a>
+</div>
+  </br>
+<div class="cardTabla">
+  <h3>Frecuencia</h3>
+  <div class="tabla-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Frecuencia</th>
+          <th>Observaciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for frecuencia in frecuencias %}
+        <tr>
+          <td>
+            <a type="button" href="{% url 'editar' frecuencia.id %}">{{ frecuencia.frecuencia }}<a>
+          </td>
+          <td>{{ frecuencia.observaciones}}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="9">No hay activos.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</br>
+</br>
+</div>
+
+{% endblock %}

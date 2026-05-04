@@ -1,0 +1,23 @@
+{% extends "layout.html" %}
+{% load static %}
+{% block activos %}
+<div class="cardTabla formVerRep">
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            <br>
+            <a type="button" href="{% url 'editar' activo.id %}">EDITAR</a>
+            </br>
+            </br>
+            <p>Activo: {{activo.codigo}}</p>
+            <p>Descripción: {{activo.descripcion}}</p>
+            <img src="/media/{{activo.imagen}}" width="20%"/>
+            </br>
+            </br>
+            <a href="{% url 'activos' %}">Volver</a>
+        </div>
+    </div>
+  </div>
+  <br>
+</div>
+{% endblock  %}

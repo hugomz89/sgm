@@ -1,0 +1,40 @@
+{% extends "layout.html" %}
+{% block title %}ACCIONES{% endblock %}
+{% load i18n %}
+{% load static %}
+{% block gut %}   
+
+  <div style="display:flex;justify-content: flex-end;gap:10px;">
+    <a type="button"  href="{% url 'add_accion' %}" onclick=""><i class="fa fa-plus-square iconadd" aria-hidden="true"></i></a>
+    <a type="button"  href="#" onclick=""><i class="fa fa-trash iconsub" aria-hidden="true"></i></a>
+  </div>
+  </br>
+  <div class="cardTabla">
+    <h3>Tipo de acción</h3>
+    <div class="tabla-wrapper">
+      <table>
+      <thead>
+        <tr>
+          <th>Acción</th>
+          <th>Observaciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for accion in acciones %}
+        <tr>
+          <td>
+            <a type="button" href="{% url 'ed_accion' accion.id %}">{{ accion.accion }}</a>
+          </td>
+          <td>{{ accion.observaciones }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="9">No hay celdas.</td></tr>
+        {% endfor %}
+      </tbody>
+      </table>
+    </div>
+    </br>
+    </br>
+    </div>
+
+{% endblock %}

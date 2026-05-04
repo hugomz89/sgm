@@ -1,0 +1,91 @@
+{% extends "layout.html" %}
+{% block title %}CONTACTO{% endblock %}
+{% load static %}
+{% load i18n %}
+{% block contacto %}
+<div class="cardTabla consulta">
+        <div class="card-body">
+            <h3>Consulta</h3> 
+
+            <form id="contact" action="" method="post" class="col-12">
+                {% csrf_token %} 		
+
+                <div class="mb-4 row">
+                <label class="col-sm-3 col-form-label fw-bold">
+                    {{ form.nombre.label }}
+                </label>
+                <div class="col-sm-9">
+                    {{ form.nombre }}
+                    <small class="form-text text-muted ayuda">{{ form.nombre.help_text }}</small>
+                    {% if form.nombre.errors %}
+                    <div class="text-danger">{{ form.nombre.errors }}</div>
+                    {% endif %}
+                </div>
+                </div>
+
+                <div class="mb-3 row">
+                    <label class="col-sm-3 col-form-label fw-bold">
+                        {{ form.descripcion.label }}
+                    </label>
+                    <div class="col-sm-9">
+                        <div class="d-flex align-items-center gap-2">
+                            {{ form.descripcion }}
+                            <small class="form-text text-muted ayuda">{{ form.descripcion.help_text }}</small>
+                        </div>
+                        {% if form.descripcion.errors %}
+                        <div class="text-danger">{{ form.descripcion.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                </div>
+
+
+                <div class="mb-3 row">
+                    <label class="col-sm-3 col-form-label fw-bold">
+                        {{ form.mail.label }}
+                    </label>
+                    <div class="col-sm-9">
+                        {{ form.mail }}
+                        <small class="form-text text-muted ayuda">{{ form.mail.help_text }}</small>
+                        {% if form.mail.errors %}
+                        <div class="text-danger">{{ form.mail.errors }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="mb-3 row">
+                    <label class="col-sm-3 col-form-label fw-bold">
+                        {{ form.telefono.label }}
+                    </label>
+                    <div class="col-sm-9">
+                        {{ form.telefono }}
+                        <small class="form-text text-muted ayuda">{{ form.telefono.help_text }}</small>
+                        {% if form.telefono.errors %}
+                        <div class="text-danger">{{ form.telefono.errors }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="mb-3 row">
+                    <label class="col-sm-3 col-form-label fw-bold">
+                        {{ form.captcha.label }}
+                    </label>
+                    <div class="col-sm-9">
+                        {{ form.captcha }}
+                        <small class="form-text text-muted ayuda">{{ form.captcha.help_text }}</small>
+                        {% if form.captcha.errors %}
+                        <div class="text-danger">{{ form.captcha.errors }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="text-end">
+                    <button type="submit" class="btn btn-danger">Enviar</button>
+                </div>
+            </form>
+            </div>
+</div>
+
+{% endblock %}
+
+	

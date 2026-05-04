@@ -1,0 +1,60 @@
+{% extends "layout.html" %}
+{% block title %}ORDENES MP{% endblock %}
+{% load i18n %}
+{% load static %}
+{% block preventivo %}   
+
+
+  <div style="display:flex;justify-content: flex-end;gap:10px;">
+    <a type="button"  href="{% url 'add_ordenesprog' %}" onclick=""><i class="fa fa-plus-square iconadd" aria-hidden="true"></i></a>
+    <a type="button"  href="#" onclick=""><i class="fa fa-trash iconsub" aria-hidden="true"></i></a>
+  </div>
+</br>
+  <div class="cardTabla">
+    <h3>Ordenes PROGRAMADAS</h3>
+  <div class="tabla-wrapper">
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Registró</th>        
+        <th>Solicitó</th>       
+        <th>Origen</th> 
+        <th>Activo</th>
+        <th>Tarea</th>
+        <th>Descripción</th>
+        <th>Tipo</th>
+        <th>Fecha obj.</th>
+        <th>Tiempo</th>        
+        <th>Responsable</th>
+        <th>Proveedor</th>
+        <th>Realizada?</th>
+        <th>Observaciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for ordesprog in ordenesprog %}
+        <tr>
+            <td>{{ ordesprog.id }}</td>
+            <td>{{ ordesprog.registro }}</td>
+            <td>{{ ordesprog.solicito }}</td>
+            <td>{{ ordesprog.origen }}</td>
+            <td>{{ ordesprog.activo }}</td>
+            <td>{{ ordesprog.tarea }}</td>
+            <td>{{ ordesprog.descripcion }}</td>
+            <td>{{ ordesprog.tipomant }}</td>
+            <td>{{ ordesprog.fecha_generada }}</td>
+            <td>{{ ordesprog.tiempo }}</td>
+            <td>{{ ordesprog.responsable }}</td>
+            <td>{{ ordesprog.proveedor }}</td>
+            <td>{{ ordesprog.realizado }}</td>
+            <td>{{ ordesprog.observaciones }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</br>
+</br>
+</div>
+{% endblock %}
