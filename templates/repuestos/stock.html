@@ -25,42 +25,51 @@
     </a>
 
   </div>
-  </br>
-  <div class="cardTabla">
-<form method="post" action="{% url 'eliminar_repuestos' %}" id="formEliminar">
-  {% csrf_token %}
-</form>
-<form method="post" action="{% url 'repuestos_pdf' %}" id="formImprimir" target="_blank">
-  {% csrf_token %}
-</form>
 
-  <h3>Movimientos de stock</h3>
-  <div class="tabla-wrapper">
-  <table>
-    <thead>
-      <tr>
-        <th class="col-select" style="display:none;"></th>
-        <th>Fecha</th>
-        <th>Artículo</th>
-        <th>Cantidad</th>
-      </tr>
-    </thead>
-    <tbody>
-      {% for stock in stocks %}
-      <tr>
-        <td class="col-select" style="display:none;">
-              <input type="checkbox" class="chk" value="{{ stock.id }}">
-        </td>
-        <td>{{ stock.fecha }}</td>
-        <td>{{ stock.articulo }}</td>
-        <td>{{ stock.cantidad }}</td>
-      </tr>
-      {% empty %}
-      <tr><td colspan="10">No hay celdas.</td></tr>
-      {% endfor %}
-    </tbody>
-  </table>
-</div>
+  <div class="cardTabla">
+  <form method="post" action="{% url 'eliminar_repuestos' %}" id="formEliminar">
+    {% csrf_token %}
+  </form>
+  <form method="post" action="{% url 'repuestos_pdf' %}" id="formImprimir" target="_blank">
+    {% csrf_token %}
+  </form>
+
+  <div style="padding-top:10px;margin-bottom:0px;z-index:100;font-weight:bold">
+    <div class="tituloTabla">Movimientos de STOCK</div>
+  </div>
+
+  <div class="tabla-wrapper tablaActivos">
+    <table  style="border-collapse: separate;border-spacing: 0;">
+      <thead style="position: sticky;top: 0;background: #0f1a2b;z-index: 100;" >
+        <tr>
+          <th class="col-select" style="display:none;"></th>
+          <th style="width:10%">Fecha</th>
+          <th style="width:8%">Usuario</th>
+          <th style="width:15%">Artículo</th>
+          <th style="width:5%">Cantidad</th>
+          <th style="width:20%">OT Correct.</th>      
+          <th style="width:42%">OT Prog.</th>       
+        </tr>
+      </thead>
+      <tbody>
+        {% for stock in stock %}
+        <tr>
+          <td class="col-select" style="display:none;">
+                <input type="checkbox" class="chk" value="{{ stock.id }}">
+          </td>
+          <td>{{ stock.fecha|date:"d/m/Y H:i:s" }}</td>
+          <td>{{ stock.usuario }}</td>
+          <td>{{ stock.articulo }}</td>
+          <td>{{ stock.cantidad }}</td>
+          <td>{{ stock.ordencorrect }}</td>
+          <td>{{ stock.ordenprog }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4">No hay celdas.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
 </br>
 </br>
 </div>

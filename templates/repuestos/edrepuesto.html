@@ -1,0 +1,71 @@
+{% extends "layout.html" %}
+{% load i18n %}
+{% load static %}
+{% block activos %}
+
+<div class="cardTabla col-12 col-md-5">
+    <br>
+    <div class="px-3 fs-2 fw-bold">
+        Editar REPUESTO
+    </div>
+    <form method="POST">
+        <div class="p-1">
+            {% csrf_token %}
+            <div class="p-3">
+                <label>Código</label>
+                {{form.codigo}}
+            </div>
+            <div class="p-3">
+                <label>Tipo</label>
+                {{form.tipo}}
+            </div>
+            <div class="p-3">
+                <label>Descripción</label>
+                {{form.descripcion}}
+            </div>
+
+            <div class="row justify-content-center mx-auto">
+                <div class="col-12 col-md-6 p-3">
+                    <label>Aplicación</label>
+                    {{form.aplicacion}}
+                </div>
+                <div class="col-12 col-md-6 p-3">
+                    <label>Proveedor</label>
+                    {{form.proveedor}}
+                </div>
+            </div>
+        <div class="row justify-content-center align-items-center mx-auto">
+            <div class="col-12 col-md-3 p-3">
+                <label>Precio</label>
+                {{form.precio}}
+            </div>
+            <div class="col-12 col-md-3 p-3">
+                <label>Stock mín.</label>
+                {{form.stockmin}}
+            </div>
+            <div class="col-12 col-md-3 p-3">
+                <label>Stock actual</label>
+                {{form.stockactual}}
+            </div>
+            <div class="col-12 col-md-3 p-3">
+                <label>Crítico?</label>
+                {{form.critico}}
+            </div>
+        </div>
+        <div class="row align-items-center mx-auto">
+            <div class="col-12 col-md-3 p-3">
+                <label>Imagen</label>
+                {{form.imagen}}
+            </div>
+        </div>
+        <br>
+        <div class="d-flex mx-auto">
+            <button class="btn btn-primary btnLogin" type="submit">Guardar cambios</button>
+            <a class="btn btn-dark btnLogin" href="{% url 'repuesto' %}">Cancelar</a>
+        </div>
+    </form>
+    <br>
+
+</div>
+
+{% endblock %}

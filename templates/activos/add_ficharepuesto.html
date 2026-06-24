@@ -2,8 +2,10 @@
 {% load i18n %}
 {% load static %}
 {% block activos %}   
-<div class="cardTabla formsector">
-    <h3>Agregar repuesto a ficha</h3>
+<div class="cardTabla formrepuesto formficha">
+    <div style="padding-top:20px;margin-bottom:0px;z-index:100;font-weight: bold;">
+        <div class="tituloTabla">Crear REPUESTO</div>
+    </div>
     <br>
     <form method="POST">
         {% csrf_token %}

@@ -1,6 +1,10 @@
 from django.db import models
 from activos.models import Activo
+from correctivo.models import Correctivo
+from programadas.models import Ordenprog
 from datetime import datetime
+from django.contrib.auth.models import User
+from django.conf import settings
 
 
 class Proveedor(models.Model):
@@ -54,7 +58,7 @@ class Repuestos(models.Model):
     slug=models.SlugField(db_index=True)
 
     def __str__(self,):
-        return '%s'% self.codigo
+        return '%s'% f"{self.codigo} - {self.tipo} - {self.descripcion}"
     
     def get_absolute_url(self):
         return f"/repuestos/tienda/ver_producto/{self.codigo}/"
@@ -85,11 +89,13 @@ class Compras(models.Model):
         return '%s'% self.articulo
     
 class Stock(models.Model):
+    fecharegistro=models.DateTimeField(auto_now_add=True)
     fecha=models.DateTimeField(default=datetime.now())
+    usuario=models.ForeignKey(settings.AUTH_USER_MODEL,null=True,blank=True,on_delete=models.DO_NOTHING)
     articulo=models.ForeignKey(Repuestos,on_delete=models.DO_NOTHING)
     cantidad=models.FloatField()
-
-
+    ordencorrect=models.ForeignKey(Correctivo,on_delete=models.DO_NOTHING,null=True, blank=True)
+    ordenprog=models.ForeignKey(Ordenprog,on_delete=models.DO_NOTHING,null=True, blank=True)
     Alta = "Alta"
     Baja = "Baja"
     movimiento = (

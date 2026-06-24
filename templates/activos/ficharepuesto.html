@@ -6,6 +6,16 @@
 
   <div style="display:flex;justify-content: flex-end;gap:20px;">
 
+    <a href="#" id="toggleFiltros">
+      <i class="fa fa-filter iconadd"></i>
+    </a>
+    {% if request.GET %}
+    <a href="{% url 'ficharepuesto' %}" title="Limpiar filtros">
+      <i class="fa fa-times"></i>
+    </a>
+    {% endif %}
+
+
      <a type="button"  href="{% url 'add_ficharepuesto' %}" onclick=""><i class="fa fa-plus-square iconadd" aria-hidden="true"></i></a>
 
     <a href="#" id="btnModoSeleccionar">
@@ -25,48 +35,80 @@
     </a>
 
   </div>
+  <div class="cardTabla" style="height:95%">
+    <form method="post" action="{% url 'eliminar_ficha' %}" id="formEliminar">
+      {% csrf_token %}
+    </form>
+    <form method="post" action="{% url 'ficha_pdf' %}" id="formImprimir" target="_blank">
+      {% csrf_token %}
+    </form>
 
-  </br>
-  <div class="cardTabla">
-  <form method="post" action="{% url 'eliminar_ficha' %}" id="formEliminar">
-    {% csrf_token %}
-  </form>
-  <form method="post" action="{% url 'ficha_pdf' %}" id="formImprimir" target="_blank">
-    {% csrf_token %}
-  </form>
+    <div style="padding-top:10px;margin-bottom:0px;z-index:100">
+      <div class="tituloTabla">Repuestos por máquina</div>
+    </div>
+    <div class="tabla-wrapper tablaActivos">
+      <form method="get" id="formFiltros">
+        <button type="submit" style="display:none;"></button>
+      <table  style="border-collapse: separate;border-spacing: 0;">
+        <thead style="position: sticky;top: 0;background: #0f1a2b;z-index: 100;" >
+            <tr>
+              <th class="col-select" style="display:none; width:5%;" >
+                <input type="checkbox" id="chkSelectAll">
+              </th>
+              <th>Activo
+                <div class="filtro-input">
+                  <input type="text" name="activo"
+                        value="{{ filtros.ficharepuestos|default_if_none:'' }}"
+                        placeholder="Buscar">
+                </div>
+              </th>
+              <th>Repuesto
+                <div class="filtro-input">
+                  <input type="text" name="repuesto"
+                        value="{{ filtros.ficharepuestos|default_if_none:'' }}"
+                        placeholder="Buscar">
+                </div>
+              </th>
+              <th>Cantidad
+                <div class="filtro-input">
+                  <input type="text" name="cantidad"
+                        value="{{ filtros.ficharepuestos|default_if_none:'' }}"
+                        placeholder="Buscar">
+                </div>
+              </th>
+              <th>Aplicación
+                <div class="filtro-input">
+                  <input type="text" name="aplicacion"
+                        value="{{ filtros.ficharepuestos|default_if_none:'' }}"
+                        placeholder="Buscar">
+                </div>
+              </th>       
+              <th>Observaciones
 
-    <h3>Repuestos por máquina</h3>
-    <div class="tabla-wrapper">
-      <table>
-        <thead>
-          <tr>
-            <th class="col-select" style="display:none;"></th>
-            <th>Activo</th>
-            <th>Repuesto</th>
-            <th>Tipo</th>
-            <th>Cantidad</th>     
-            <th>Observaciones</th>          
-          </tr>
-        </thead>
-        <tbody>
-          {% for ficharepuesto in ficharepuestos %}
-          <tr>
-            <td class="col-select" style="display:none;">
-              <input type="checkbox" class="chk" value="{{ ficharepuesto.id }}">
-            </td>
-            <td>
-              <a type="button" href="{% url 'ed_ficharepuesto' ficharepuesto.id %}">{{ ficharepuesto.activo }}</a>
-            </td>
-            <td>{{ficharepuesto.repuesto }}</td>
-            <td>{{ficharepuesto.repuesto.tipo }}</td>
-            <td>{{ficharepuesto.cantidad }}</td>
-            <td>{{ficharepuesto.observaciones }}</td>
-          </tr>
-          {% empty %}
-          <tr><td colspan="9">No hay repuestos.</td></tr>
-          {% endfor %}
-        </tbody>
-      </table>
+              </th>          
+            </tr>
+          </thead>
+
+          <tbody>
+            {% for ficharepuesto in ficharepuestos %}
+            <tr>
+              <td class="col-select" style="display:none;">
+                <input type="checkbox" class="chk" value="{{ ficharepuesto.id }}">
+              </td>
+              <td>
+                <a type="button" href="{% url 'ed_ficharepuesto' ficharepuesto.id %}">{{ ficharepuesto.activo }}</a>
+              </td>
+              <td>{{ficharepuesto.repuesto }}</td>
+              <td>{{ficharepuesto.cantidad }}</td>
+              <td>{{ficharepuesto.aplicacion }}</td>
+              <td>{{ficharepuesto.observaciones }}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="9">No hay repuestos.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </form>
     </div>
     </br>
   </br>

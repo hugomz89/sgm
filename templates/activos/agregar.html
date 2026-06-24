@@ -2,8 +2,12 @@
 {% load i18n %}
 {% load static %}
 {% block activos %}   
-<div class="cardTabla formactivos">
-    <h3>Agregar activo</h3>
+
+<div class="cardTabla formrepuesto formactivos">
+<!--<div class="cardTabla formactivos">-->
+    <div style="padding-top:20px;margin-bottom:0px;z-index:100;font-weight: bold;">
+        <div class="tituloTabla">Crear ACTIVO</div>
+    </div>
     <br>
     <form method="POST" enctype="multipart/form-data">
         {% csrf_token %}

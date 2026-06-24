@@ -1,8 +1,9 @@
 from django.db import models
 from activos.models import Activo
 from usuarios.models import Datosusuario
-from preventivo.models import Origen
+from preventivo.models import Origen,Preventivo
 from preventivo.models import ProveedorServ
+from preventivo.models import Frecuencia
 from django.conf import settings
 
 
@@ -26,13 +27,34 @@ class Ordenprog(models.Model):
     descripcion = models.CharField(max_length=300)
     tiempo=models.FloatField(null=True,blank=True)
     tipomant=models.CharField(max_length=20,choices=TIPOMANT,default=interno)
-    fecha_generada = models.DateField(auto_now_add=True)
+    fecha_generada = models.DateTimeField(auto_now_add=True)
+    frecuencia=models.ForeignKey(Frecuencia,on_delete=models.DO_NOTHING,blank=True,null=True)
     realizado = models.BooleanField(default=False)
     responsable=models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.DO_NOTHING, related_name='user_asignado',null=True,blank=True)
     proveedor=models.ForeignKey(ProveedorServ,on_delete=models.DO_NOTHING,blank=True, null=True)
     observaciones = models.CharField(max_length=300,null=True,blank=True)
+    idplanmp=models.ForeignKey(Preventivo,on_delete=models.DO_NOTHING,null=True,blank=True)
 
+    """
+    def generar_identificador(self):
+        activo = self.activo_id or "sin-activo"
+        tarea = (self.tarea or "").strip().replace(" ", "-").lower()
+        tiempo = self.tiempo or 0
+        frecuencia=str(self.frecuencia)
+
+        print(frecuencia)
+
+
+        return f"{activo}-{tarea}-{frecuencia}"
+
+
+    def save(self, *args, **kwargs):
+        if not self.identificador:
+            self.identificador = self.generar_identificador()
+        super().save(*args, **kwargs)
+    """
     def __str__(self):
-        return f"Orden de {self.activo} - {self.tarea} ({self.fecha_generada})"
+        return f" {self.activo} - {self.tarea} ({self.fecha_generada})"
+

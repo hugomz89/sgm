@@ -7,15 +7,13 @@ from .services import enviar_push
 
 @receiver(post_save, sender=Notification)
 def notificar_creacion_mensaje(sender, instance, created, **kwargs):
-    # Solo cuando se crea
+
     if not created:
         return
     
     if instance.type==Notification.NUEVO:
         return
 
-
-    # ❗ Ignorar notificaciones del sistema
     if instance.type == Notification.SYSTEM:
         return
 

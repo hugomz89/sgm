@@ -8,12 +8,16 @@
     <a type="button"  href="{% url 'add_frecuencia' %}" onclick=""><i class="fa fa-plus-square iconadd" aria-hidden="true"></i></a>
     <a type="button"  href="#" onclick=""><i class="fa fa-trash iconsub" aria-hidden="true"></i></a>
 </div>
-  </br>
-<div class="cardTabla">
-  <h3>Frecuencia</h3>
-  <div class="tabla-wrapper">
-    <table>
-      <thead>
+
+<div class="cardTabla" style="height:95%">
+  <div style="padding-top:10px;margin-bottom:0px;z-index:100;font-weight:bold">
+    <div class="tituloTabla">Frecuencia</div>
+  </div>
+
+  <div class="tabla-wrapper tablaActivos">
+    <table  style="border-collapse: separate;border-spacing: 0;">
+
+      <thead style="position: sticky;top: 0;background: #0f1a2b;z-index: 100;" >
         <tr>
           <th>Frecuencia</th>
           <th>Observaciones</th>
@@ -28,7 +32,7 @@
           <td>{{ frecuencia.observaciones}}</td>
         </tr>
         {% empty %}
-        <tr><td colspan="9">No hay activos.</td></tr>
+        <tr><td colspan="3">No existen registros.</td></tr>
         {% endfor %}
       </tbody>
     </table>

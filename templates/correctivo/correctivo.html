@@ -6,78 +6,90 @@
 
   <div style="display:flex;justify-content: flex-end;gap:20px;">
 
-<a href="#" id="toggleFiltros">
-  <i class="fa fa-filter iconadd"></i>
-</a>
-{% if request.GET %}
-  <a href="{% url 'activos' %}" title="Limpiar filtros">
-    <i class="fa fa-times"></i>
-  </a>
-{% endif %}
-     <a type="button"  href="{% url 'agregar' %}" onclick=""><i class="fa fa-plus-square iconadd" aria-hidden="true"></i></a>
-
+    <a href="#" id="toggleFiltros">
+      <i class="fa fa-filter iconadd"></i>
+    </a>
+    {% if request.GET %}
+    <a href="{% url 'activos' %}" title="Limpiar filtros">
+      <i class="fa fa-times"></i>
+    </a>
+    {% endif %}
+    <a type="button"  href="{% url 'agregar' %}" onclick="">
+      <i class="fa fa-plus-square iconadd" aria-hidden="true"></i>
+    </a>
     <a href="#" id="btnModoSeleccionar">
       <i class="fa-solid fa-square-check" aria-hidden="true"style="color:rgba(29, 237, 252, 1)"></i>
     </a>
-
     <a href="#" id="btnImprimir">
       <i class="fa fa-print iconadd" aria-hidden="true"style="color:rgba(255, 255, 255, 1)"></i>
     </a>
-
     <a href="{% url 'importar_activos' %}">
       <i class="fa fa-upload iconadd" aria-hidden="true" style="color:green"></i>
     </a>
-
     <a href="#" id="btnConfirmarEliminar">
       <i class="fa fa-trash iconadd" aria-hidden="true" style="color:rgba(252, 29, 48, 1)"></i>
     </a>
 
   </div>
-  </br>
-  <div class="cardTabla">
-<form method="post" action="{% url 'eliminar_activos' %}" id="formEliminar">
-  {% csrf_token %}
-</form>
-<form method="post" action="{% url 'activos_pdf' %}" id="formImprimir" target="_blank">
-  {% csrf_token %}
-</form>
 
-    <h3>OT correctivas</h3>
-    <div class="tabla-wrapper">
-<form method="get" id="formFiltros">
-      <table>
-        <thead>
-          <tr>
-            <th>
-              Código
-            </th>
-            <th>Detalle</th>
-            <th>Fecha</th>
-            <th>Emitió</th>
-            <th>Realizado</th>
-            <th>Id mensaje</th>
-            <th>Realizó</th>
-          </tr>
-        </thead>
-        <tbody>
-          {% for correctivo in correctivos %}
-          <tr>
-            <td>
-              <a type="button" href="{% url 'editar_correctivo' correctivo.id %}">{{ correctivo.activo }}</a>
-            </td>
-            <td>{{ correctivo.activo }}</td>
-            <td>{{ correctivo.detalle }}</td>
-            <td>{{ correctivo.fecha }}</td>
-            <td>{{ correctivo.emitio }}</td>     
-            <td>{{ correctivo.realizado }}</td>       
-            <td>{{ correctivo.realizo }}</td>    
-          </tr>
-          {% empty %}
-          <tr><td colspan="9">No hay registros.</td></tr>
-          {% endfor %}
-        </tbody>
-      </table>
+  <div class="cardTabla">
+    <form method="post" action="{% url 'eliminar_activos' %}" id="formEliminar">
+      {% csrf_token %}
     </form>
+    <form method="post" action="{% url 'activos_pdf' %}" id="formImprimir" target="_blank">
+      {% csrf_token %}
+    </form>
+
+    <div style="padding-top:10px;margin-bottom:0px;z-index:100;font-weight: bold;">
+        <div class="tituloTabla">OT correctivas</div>
+    </div>
+
+    <div class="tabla-wrapper tablaActivos">
+      <form method="get" id="formFiltros">
+        <button type="submit" style="display:none;"></button>
+
+        <table  style="border-collapse: separate;border-spacing: 0;">
+          <thead style="position: sticky;top: 0;background: #0f1a2b;z-index: 100;" >            
+            <tr>
+              <th style="width:8%">
+                Código
+              </th>
+              <th style="width:15%">Detalle</th>
+              <th style="width:10%">Fecha</th>
+              <th style="width:8%">Emitió</th>
+              <th style="width:8%">Realizado</th>
+              <th style="width:8%">Materiales</th>
+              <th>Realizó</th>
+              <th style="width:6%">Id mensaje</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {% for correctivo in correctivos %}
+            <tr>
+              <td>
+                <a type="button" href="{% url 'editar_correctivo' correctivo.id %}">{{ correctivo.activo }}</a>
+              </td>
+              <td>{{ correctivo.detalle }}</td>
+              <td>{{ correctivo.fecha|date:"d/m/Y H:i:s"  }}</td>
+              <td>{{ correctivo.emitio }}</td>     
+              <td>{{ correctivo.realizado }}</td>   
+              <td>
+                <a href="{% url 'add_stock1' correctivo.id %}">
+                <i class="fa fa-shopping-cart pe-4" aria-hidden="true" style="color:white;"></i>
+                </a>
+              </td>
+
+              <td>{{ correctivo.realizo }}</td>  
+              <td>ID</td>                   
+            </tr>
+            {% empty %}
+            <tr><td colspan="9">No hay registros.</td></tr>
+            {% endfor %}
+          </tbody>
+
+        </table>
+      </form>
     </div>
     </br>
   </br>

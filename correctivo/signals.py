@@ -2,7 +2,6 @@
 from django.db.models.signals import post_save,pre_save
 from django.dispatch import receiver
 from notificaciones.models import Notification
-from mensajes.models import Mensaje
 from django.db.models.signals import post_save
 from django.dispatch import receiver
 from django.contrib.auth.models import User

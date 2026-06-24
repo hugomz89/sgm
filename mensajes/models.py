@@ -1,3 +1,5 @@
+"""
+
 from django.db import models
 from django.contrib.auth.models import User
 from activos.models import Activo
@@ -13,3 +15,5 @@ class Mensaje(models.Model):
 
     def __str__(self,):
         return '%s'% self.activo
+
+"""

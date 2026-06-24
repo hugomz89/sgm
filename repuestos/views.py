@@ -4,6 +4,8 @@ from .forms import ProveedorForm,UnidadForm,TipoRepForm,RepuestoForm,SearchLibro
 from django.http import Http404
 from django.db.models import Q
 from repuestos.models import Repuestos
+from correctivo.models import Correctivo
+from programadas.models import Ordenprog
 from django.views.generic import View
 import json
 from django.http import HttpResponse
@@ -14,7 +16,8 @@ from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import getSampleStyleSheet
 from reportlab.lib import colors
 from datetime import datetime
-
+from django.shortcuts import get_object_or_404, redirect
+from django.contrib import messages
 
 def proveedores(request):
     proveedores = Proveedor.objects.all().order_by('proveedor')
@@ -28,12 +31,24 @@ def repuesto(request):
     repuestos = Repuestos.objects.all().order_by('codigo')
     return render(request, 'repuestos/repuestos.html', {'repuestos': repuestos})
 
+def edrepuesto(request,id):
+    edrepuesto=get_object_or_404(Repuestos,id=id)
+    if request.method=="POST":
+        form=RepuestoForm(request.POST,instance=edrepuesto)
+        if form.is_valid():
+            form.save()
+            return redirect('repuestos')
+    else:
+        form=RepuestoForm(instance=edrepuesto)
+        
+    return render(request,'repuestos/edrepuesto.html',{'form':form})
+
 def tienda(request):
     tienda = Repuestos.objects.all().order_by('codigo')
     return render(request, 'repuestos/tienda.html', {'tiendas': tienda})
 
 def stock(request):
-    stocks = Stock.objects.all().order_by('fecha')
+    stocks = Stock.objects.all().order_by('-fecha')
     return render(request, 'repuestos/stock.html', {'stock': stocks})
 
 def unidades(request):
@@ -55,16 +70,77 @@ def add_proveedor(request):
 
     return render(request, 'repuestos/add_proveedor.html', {'form': form})
 
-def add_stock(request):
+def add_stock1(request,id=None):
+    ordencorrectivo = get_object_or_404(Correctivo, pk=id)
+    print(ordencorrectivo.id)
     if request.method == "POST":
         form = StockForm(request.POST)
         if form.is_valid():
+            stock = form.save(commit=False)
+            stock.ordencorrect = ordencorrectivo
+            stock.usuario = request.user
+            stock.save()
+
+            messages.success(request, "El registro se guardó correctamente.")
+
+            return redirect('add_stock1',id=ordencorrectivo.id)
+    else:
+        form = StockForm()
+        
+
+    return render(
+        request,
+        'repuestos/add_stock.html',
+        {
+            'form': form,
+            'ordencorrect': ordencorrectivo.id,
+        }
+    )
+
+def add_stock2(request,id=None):
+    ordenprogramada = get_object_or_404(Ordenprog, pk=id)
+    print(ordenprogramada.id)
+    if request.method == "POST":
+        form = StockForm(request.POST)
+        if form.is_valid():
+            stock = form.save(commit=False)
+            stock.ordenprog = ordenprogramada
+            stock.usuario = request.user
+            stock.save()
+
+            return redirect('ordenesprog')
+    else:
+        form = StockForm()
+        
+
+    return render(
+        request,
+        'repuestos/add_stock.html',
+        {
+            'form': form,
+            'ordencorrect': ordenprogramada.id,
+        }
+    )
+
+def add_stock(request,id=None):
+
+    if request.method == "POST":
+        form = StockForm(request.POST)
+        if form.is_valid():
+            form.usuario = request.user
             form.save()
             return redirect('stock')  
     else:
         form = StockForm()
+        
 
-    return render(request, 'repuestos/add_stock.html', {'form': form})
+    return render(
+        request,
+        'repuestos/add_stock.html',
+        {
+            'form': form,
+        }
+    )
 
 def add_unidad(request):
     if request.method == "POST":

@@ -2,7 +2,7 @@ from django.db import models
 from simple_history.models import HistoricalRecords
 from django.contrib.auth.models import User
 from activos.models import Activo
-from mensajes.models import Mensaje
+
 
 class Correctivo(models.Model):
     activo=models.ForeignKey(Activo,on_delete=models.DO_NOTHING,blank=True, null=True)
@@ -10,7 +10,6 @@ class Correctivo(models.Model):
     fecha = models.DateTimeField(null=True,blank=True)
     emitio=models.ForeignKey(User,related_name="emitio",on_delete=models.DO_NOTHING,blank=True,null=True)
     realizado=models.BooleanField(default=False,null=True,blank=True)
-    id_mensaje=models.ForeignKey(Mensaje, on_delete=models.DO_NOTHING,null=True,blank=True)
     realizo=models.ForeignKey(User,related_name="realizo",on_delete=models.DO_NOTHING,blank=True,null=True)
     fecha_sol=models.DateTimeField(null=True,blank=True)
     fecha_cierre=models.DateTimeField(null=True,blank=True)

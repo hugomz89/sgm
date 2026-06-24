@@ -5,56 +5,124 @@
 {% block preventivo %}   
 
 
-  <div style="display:flex;justify-content: flex-end;gap:10px;">
+  <div style="display:flex;justify-content: flex-end;gap:20px;">
+
+    <a href="#" id="toggleFiltros">
+      <i class="fa fa-filter iconadd"></i>
+    </a>
+    {% if request.GET %}
+    <a href="{% url 'activos' %}" title="Limpiar filtros">
+      <i class="fa fa-times"></i>
+    </a>
+    {% endif %}
+
     <a type="button"  href="{% url 'add_ordenesprog' %}" onclick=""><i class="fa fa-plus-square iconadd" aria-hidden="true"></i></a>
     <a type="button"  href="#" onclick=""><i class="fa fa-trash iconsub" aria-hidden="true"></i></a>
+
+    <a href="#" id="btnModoSeleccionar">
+      <i class="fa-solid fa-square-check" aria-hidden="true"style="color:rgba(29, 237, 252, 1)"></i>
+    </a>
+
+    <a href="#" id="btnImprimir">
+      <i class="fa fa-print iconadd" aria-hidden="true"style="color:rgba(255, 255, 255, 1)"></i>
+    </a>
+    {% if user.is_superuser %}
+    <a href="{% url 'importar_activos' %}">
+      <i class="fa fa-upload iconadd" aria-hidden="true" style="color:green"></i>
+    </a>
+    {% endif %}
+    <a href="#" id="btnConfirmarEliminar">
+      <i class="fa fa-trash iconadd" aria-hidden="true" style="color:rgba(252, 29, 48, 1)"></i>
+    </a>
   </div>
-</br>
-  <div class="cardTabla">
-    <h3>Ordenes PROGRAMADAS</h3>
-  <div class="tabla-wrapper">
-  <table>
-    <thead>
-      <tr>
-        <th>ID</th>
-        <th>Registró</th>        
-        <th>Solicitó</th>       
-        <th>Origen</th> 
-        <th>Activo</th>
-        <th>Tarea</th>
-        <th>Descripción</th>
-        <th>Tipo</th>
-        <th>Fecha obj.</th>
-        <th>Tiempo</th>        
-        <th>Responsable</th>
-        <th>Proveedor</th>
-        <th>Realizada?</th>
-        <th>Observaciones</th>
-      </tr>
-    </thead>
-    <tbody>
-      {% for ordesprog in ordenesprog %}
-        <tr>
-            <td>{{ ordesprog.id }}</td>
-            <td>{{ ordesprog.registro }}</td>
-            <td>{{ ordesprog.solicito }}</td>
-            <td>{{ ordesprog.origen }}</td>
-            <td>{{ ordesprog.activo }}</td>
-            <td>{{ ordesprog.tarea }}</td>
-            <td>{{ ordesprog.descripcion }}</td>
-            <td>{{ ordesprog.tipomant }}</td>
-            <td>{{ ordesprog.fecha_generada }}</td>
-            <td>{{ ordesprog.tiempo }}</td>
-            <td>{{ ordesprog.responsable }}</td>
-            <td>{{ ordesprog.proveedor }}</td>
-            <td>{{ ordesprog.realizado }}</td>
-            <td>{{ ordesprog.observaciones }}</td>
-        </tr>
-      {% endfor %}
-    </tbody>
-  </table>
+
+
+  <div class="cardTabla" style="height:95%">
+    <form method="post" action="{% url 'eliminar_activos' %}" id="formEliminar">
+      {% csrf_token %}
+    </form>
+    <form method="post" action="{% url 'activos_pdf' %}" id="formImprimir" target="_blank">
+      {% csrf_token %}
+    </form>
+    <div style="padding-top:10px;margin-bottom:0px;z-index:100;font-weight: bold;">
+      <div class="tituloTabla">Ordenes PROGRAMADAS</div>
   </div>
-</br>
-</br>
-</div>
+
+  <div class="tabla-wrapper tablaActivos">
+    <form method="get" id="formFiltros">
+      <button type="submit" style="display:none;"></button>
+        <table  style="border-collapse: separate;border-spacing: 0;">
+          <thead style="position: sticky;top: 0;background: #0f1a2b;z-index: 100;" >
+            <tr>
+              <th class="col-select" style="display:none; width:5%;" >
+                <input type="checkbox" id="chkSelectAll">
+              </th>
+              <th >ID</th>
+              <th>Registró</th>        
+              <th>Solicitó</th>       
+              <th>Origen</th> 
+              <th>Activo</th>
+              <th>Tarea</th>
+              <th>Descripción</th>
+              <th>Almacén</th>
+              <th>Frecuencia</th>
+              <th>Tipo</th>
+              <th>Fecha obj.</th>
+              <th>Tiempo</th>        
+              <th>Responsable</th>
+              <th>Proveedor</th>
+              <th>Realizada?</th>
+              <th>Observaciones</th>
+              <th>Idplanmp</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for ordenesprog in ordenesprog %}
+              <tr>
+                <td class="col-select" style="display:none;">
+                  <input type="checkbox" class="chk" value="{{ activo.id }}">
+                </td>
+                  <td>
+                    <a href="{% url 'edordenesprog' ordenesprog.id %}"
+                    {{ ordenesprog.id }}>{{ ordenesprog.id }}</a>
+                  </td>
+                  <td>{{ ordenesprog.registro }}</td>
+                  <td>{{ ordenesprog.solicito }}</td>
+                  <td>{{ ordenesprog.origen }}</td>
+                  <td>{{ ordenesprog.activo }}</td>
+                  <td>{{ ordenesprog.tarea }}</td>
+                  <td>{{ ordenesprog.descripcion }}</td>
+                  <td>
+                    <a href="{% url 'add_stock2' ordenesprog.id %}">
+                      <i class="fa fa-shopping-cart pe-4" aria-hidden="true" style="color:white;"></i>
+                    </a>
+                  </td>
+                  <td>{{ ordenesprog.frecuencia }}</td>
+                  <td>{{ ordenesprog.tipomant }}</td>
+                  <td>{{ ordenesprog.fecha_generada|date:"d/m/Y H:i:s" }}</td>
+                  <td>{{ ordenesprog.tiempo }}</td>
+                  <td>{{ ordenesprog.responsable }}</td>
+                  <td>{{ ordenesprog.proveedor }}</td>
+                  <td>{{ ordenesprog.realizado }}</td>
+                  <td>{{ ordenesprog.observaciones }}</td>
+                  <td>{{ ordenesprog.idplanmp }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </form>
+    </div>
+  </br>
+  </br>
+  </div>
+
+  <script>
+    document.querySelectorAll('#formFiltros input[type="text"]').forEach(input => {
+        input.addEventListener('keyup', function(e) {
+            if (e.key === 'Enter') {
+                document.getElementById('formFiltros').submit();
+            }
+        });
+    });
+    </script>
 {% endblock %}

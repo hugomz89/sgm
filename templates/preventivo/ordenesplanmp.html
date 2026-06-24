@@ -30,7 +30,7 @@
               <td>{{ orden.activo }}</td>
               <td>{{ orden.tarea }}</td>
               <td>{{ orden.descripcion }}</td>
-              <td>{{ orden.fecha_generada }}</td>
+              <td>{{ orden.fecha_generada|date:"d/m/Y H:i" }}</td>
               <td>
                   {% if orden.realizado %}
                       ✔ Realizada

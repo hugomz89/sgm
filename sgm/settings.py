@@ -64,7 +64,8 @@ INSTALLED_APPS = [
     'ckeditor',
     'ckeditor_uploader',
     'captcha',
-    'simple_history'
+    'simple_history',
+    'django_q',
 ]
 
 
@@ -199,3 +200,12 @@ REST_FRAMEWORK = {
 }
 
 
+Q_CLUSTER = {
+    'name': 'DjangoORM',
+    'workers': 4,
+    'timeout': 90,
+    'retry': 120,
+    'queue_limit': 50,
+    'bulk': 10,
+    'orm': 'default',
+}

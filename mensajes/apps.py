@@ -6,5 +6,5 @@ class MensajesConfig(AppConfig):
     name = 'mensajes'
 
 
-    def ready(self):
-        import mensajes.signals
+    #def ready(self):
+     #   import mensajes.signals

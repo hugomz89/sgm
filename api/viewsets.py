@@ -1,6 +1,5 @@
 from rest_framework import viewsets
 from notificaciones.models import Notification
-from mensajes.models import Mensaje
 from .serializers import NotificationSerializer
 from rest_framework.permissions import IsAuthenticated
 

@@ -1,0 +1,20 @@
+
+{% extends "layout.html" %}
+{% load i18n %}
+{% load static %}
+{% block activos %}  
+
+<div class="cardTabla formagrupador">
+    <h3>Editar agrupador</h3>
+    <br>
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <br>
+        <button class="btn btn-primary btnLogin" type="submit">Guardar cambios</button>
+    </form>
+    <br>
+    <a class="btn btn-dark btnLogin" href="{% url 'ordenesprog' %}">Cancelar</a>
+</div>
+
+{% endblock %}

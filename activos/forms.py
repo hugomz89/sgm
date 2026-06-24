@@ -57,6 +57,9 @@ class FicharepuestoForm(forms.ModelForm):
     class Meta:
         model = Ficharepuesto
         fields = '__all__'
+        widgets={
+            'observaciones': forms.Textarea(attrs={'rows': 3,'class': 'form-control'})
+        }
 
 class ImportExcelForm(forms.Form):
     archivo = forms.FileField(label="Selecciona un archivo Excel (.xlsx)")

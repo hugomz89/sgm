@@ -62,22 +62,92 @@ def activos(request):
 @permission_required("activos.view_activo", raise_exception=True)
 def ficharepuesto (request):
     ficharepuestos = Ficharepuesto.objects.all().order_by('activo')
+
+    activo = request.GET.get('activo')
+    repuesto = request.GET.get('repuesto')
+    cantidad = request.GET.get('cantidad')
+    aplicacion = request.GET.get('aplicacion')
+
+
+    if activo:
+        ficharepuestos= ficharepuestos.filter(activo__codigo__icontains=activo)
+
+    if repuesto:
+        ficharepuestos= ficharepuestos.filter(repuesto__repuesto__icontains=repuesto)
+
+    if cantidad:
+        ficharepuestos = ficharepuestos.filter(cantidad__icontains=cantidad)
+
+    if aplicacion:
+        ficharepuestos = ficharepuestos.filter(aplicacion__icontains=cantidad)
+
+
+    context = {
+        'ficharepuestos': ficharepuestos,
+        'filtros': {
+            'activo': activo,
+            'repuesto': repuesto,
+            'cantidad': cantidad,
+            'aplicacion': aplicacion,
+        }
+    }
+
+
+
+
     return render(request, 'activos/ficharepuesto.html', {'ficharepuestos': ficharepuestos})
 
 @permission_required("activos.view_activo", raise_exception=True)
 def celda(request):
-    celda = Celda.objects.all().order_by('celda') 
-    return render(request, 'activos/celdas.html', {'celdas': celda})
+    celdas = Celda.objects.all().order_by('celda') 
+
+    celda = request.GET.get('celda')
+
+    if celda:
+        celdas = celdas.filter(celda__icontains=celda)
+
+
+    context = {
+        'celdas': celdas,
+        'filtros': {
+            'celda': celda,
+        }
+    }
+    return render(request, 'activos/celdas.html', context)
 
 @permission_required("activos.view_activo", raise_exception=True)
 def sector(request):
-    sector = Sector.objects.all().order_by('sector') 
-    return render(request, 'activos/sectores.html', {'sectores': sector})
+    sectores = Sector.objects.all().order_by('sector') 
+    sector = request.GET.get('sector')
+
+    if sector:
+        sectores = sectores.filter(sector__icontains=sector)
+
+
+    context = {
+        'sectores': sectores,
+        'filtros': {
+            'sector': sector,
+        }
+    }
+    return render(request, 'activos/sectores.html', context)
 
 @permission_required("activos.view_activo", raise_exception=True)
 def agrupador(request):
     agrupadores = Agrupador.objects.all().order_by('agrupador') 
-    return render(request, 'activos/agrupador.html', {'agrupadores': agrupadores})
+    agrupador = request.GET.get('agrupador')
+
+    if agrupador:
+        agrupadores = agrupadores.filter(agrupador__icontains=agrupador)
+
+
+    context = {
+        'agrupadores': agrupadores,
+        'filtros': {
+            'agrupador': agrupador,
+        }
+    }
+    return render(request, 'activos/agrupador.html',context)
 
 
 
@@ -249,7 +319,9 @@ def importar_generico(request, model, field_map, preprocessors=None, success_url
     return render(request, "importar_generico.html", {"form": form})
 
 
+from django.contrib.auth.decorators import user_passes_test
 
+@user_passes_test(lambda u: u.is_superuser)
 @permission_required("activos.view_activo", raise_exception=True)
 def importar_activos(request):
 

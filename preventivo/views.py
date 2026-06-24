@@ -1,9 +1,11 @@
 from django.shortcuts import render, redirect, get_object_or_404
-from .models import Frecuencia,Preventivo,Ordenplanmp
-from .forms import FrecuenciaForm,PreventivoForm,OrigenForm,OrdenplanmpForm
+from .models import Frecuencia,Preventivo,Ordenplanmp,RepuestosPlanMp
+from .forms import FrecuenciaForm,PreventivoForm,OrigenForm,OrdenplanmpForm,RepuestosplanmpForm
 from django.shortcuts import render, redirect, get_object_or_404
 from .models import  Activo,Origen
 from preventivo.services import generar_ordenes
+from django.contrib import messages
+
 
 def frecuencia(request):
     frecuencias = Frecuencia.objects.all().order_by('frecuencia')
@@ -14,10 +16,28 @@ def preventivo(request):
     preventivos = Preventivo.objects.all().order_by('activo')
     return render(request, 'preventivo/planmp.html', {'preventivos': preventivos})
 
+
+def edpreventivo(request, id):
+    item = get_object_or_404(Preventivo, id=id)
+
+    if request.method == "POST":
+        form = PreventivoForm(request.POST, instance=item)
+        if form.is_valid():
+            form.save()
+            return redirect('planmp')  # Cambia según tu proyecto
+    else:
+        form =  PreventivoForm(instance=item)
+
+    return render(request, 'preventivo/edpreventivo.html', {'form': form})
+
+
 def origen(request):
     origenes = Origen.objects.all().order_by('origen')
     return render(request, 'ot/origen.html', {'origenes': origenes})
 
+def repuestosplanmp(request):
+    repuestosplanmp = RepuestosPlanMp.objects.all().order_by('idplanmp')
+    return render(request, 'preventivo/repuestosplanmp.html', {'repuestosplanmps': repuestosplanmp})
 
 def add_frecuencia(request):
     if request.method == "POST":
@@ -54,9 +74,41 @@ def add_planmp(request):
 
     return render(request, 'preventivo/add_planmp.html', {'form': form})
 
+def add_repuestosplanmp1(request,id=None):
+    itemplanmp = get_object_or_404(Preventivo, pk=id)
+    print(itemplanmp.id)
+    if request.method == "POST":
+        form = RepuestosplanmpForm(request.POST)
+        if form.is_valid():
+            repuesto = form.save(commit=False)
+            repuesto.idplanmp = itemplanmp
+            repuesto.save()
 
+            messages.success(request, "El registro se guardó correctamente.")
 
+            return redirect('add_repuestosplanmp1',id=itemplanmp.id)  
+    else:
+        form =  RepuestosplanmpForm()
 
+    return render(
+        request,
+        'preventivo/add_repuestosplanmp.html',
+        {
+            'form': form,
+            'idplanmp': itemplanmp.id,
+        }
+    )
+
+def add_repuestosplanmp(request):
+    if request.method == "POST":
+        form = RepuestosplanmpForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('repuestosplanmp')  
+    else:
+        form =  RepuestosplanmpForm()
+
+    return render(request, 'preventivo/add_repuestosplanmp.html', {'form': form})
 
 
 

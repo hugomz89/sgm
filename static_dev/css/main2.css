@@ -36,11 +36,13 @@
 body {
     background: var(--fondo-base);
     color: var(--texto);
-    font-family: 'Inter', sans-serif !important;
+    font-family: 'Roboto Condensed', sans-serif !important;
+
 }
 
 h3, th, span {
-    font-family: 'Poppins', sans-serif !important;
+    font-family: 'Roboto Condensed', sans-serif !important;
+
 }
 
 /* =========================
@@ -51,13 +53,18 @@ h3, th, span {
     height: 100px;
     background: linear-gradient(90deg, var(--grad-1a), var(--grad-1b), var(--grad-1c));
     color: var(--texto);
-    font-size: 2.2rem;
-    border-top: 10px solid var(--texto);
+    font-size: 2.8rem;
+    border-top: 2px solid var(--texto);
 }
 
+
+.tituloTabla{
+    font-size: 1.6rem;
+
+}
 .navestilo {
     padding-top: 20px;
-    min-height: 82vh !important;
+    min-height: 75vh !important;
     background: linear-gradient(90deg, var(--fondo-panel), var(--fondo-grafito));
 }
 
@@ -136,8 +143,10 @@ h3, th, span {
     background: linear-gradient(145deg, var(--grad-2a), var(--grad-2b), var(--grad-2c));
     border-radius: 30px;
     padding: 30px;
-    width: 98%;
+    padding-top:15px;
+    padding-bottom:15px;
     margin: 0 auto;
+    margin-top:15px;
     border: 1px solid var(--borde-metal);
     box-shadow:
         0 0 15px var(--sombra-roja),
@@ -158,7 +167,6 @@ h3, th, span {
 }
 
 .cardTabla table {
-    width: 100%;
     border-collapse: collapse;
 }
 
@@ -166,6 +174,7 @@ h3, th, span {
     background: var(--fondo-grafito);
     padding: 12px;
     border-bottom: 2px solid var(--acento);
+
 }
 
 .cardTabla td {
@@ -341,7 +350,8 @@ h3, th, span {
 /* Mantener transición de ancho del sidebar */
 #sidebar {
     width: 250px;
-    transition: width 0.3s ease;
+    transform: translateX(0);
+    transition: transform 0.9s ease;
 }
 
 .sidebar-collapsed {
@@ -388,7 +398,7 @@ h3, th, span {
 .formtiporep{
     width: 40%;
 }
-.formactivos,
+
 .formproveedor{
     width: 40%;
 }
@@ -398,6 +408,12 @@ h3, th, span {
     width: 70%;
 }
 
+.formficha{
+    width: 50%; 
+}
+.formactivos{
+    width: 60%;
+}
 
 .filtro-input {
   display: none;
@@ -410,11 +426,45 @@ h3, th, span {
 
 .tabla-filtros input,
 .tabla-filtros select {
-  width: 100%;
   font-size: 12px;
   padding: 4px;
   border-radius: 4px;
 }
 .grafico-container {
     height: 70vh !important;
+}
+
+.cardTabla {
+    overflow-x: auto;
+}
+
+.tabla-wrapper {
+    overflow-x: auto;
+}
+
+.cardTabla table {
+    width: 150%;
+    table-layout: fixed;
+}
+
+.filtro-input input {
+
+    box-sizing: border-box;
+}
+
+.cardTabla th {
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.tabla-wrapper {
+    max-height: 400px;
+    overflow-x: auto;
+}
+.cardTabla {
+    overflow-x: auto; /* o auto si querés doble scroll */
+}
+
+.formObsAddStock{
+    width:60% !important;
 }

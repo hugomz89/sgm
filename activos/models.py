@@ -45,12 +45,19 @@ class Activo(models.Model):
     sector=models.ForeignKey(Sector,on_delete=models.DO_NOTHING,null=True,blank=True)
     celda=models.ForeignKey(Celda,on_delete=models.DO_NOTHING,null=True,blank=True)
     agrupador=models.ForeignKey(Agrupador,on_delete=models.DO_NOTHING,null=True,blank=True)
+    activoAgrupador = models.ForeignKey(
+        'self',
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True
+    )
     estado=models.CharField(max_length=20,choices=ESTADOS,default='--',null=True,blank=True)
     fecha_ini=models.DateField('Fecha de alta',null=True,blank=True)
     fecha_fin=models.DateField('Fecha de baja',null=True,blank=True)
     observaciones=models.CharField('Observaciones',max_length=300,blank=True,null=True)
     critico=models.BooleanField(default=False,null=True,blank=True)
     tpm=models.BooleanField(default=False,null=True,blank=True)
+    potencia=models.FloatField(null=True,blank=True)
     imagen=models.ImageField(upload_to="codigo/%Y/%m/%d",blank=True,null=True)
     history = HistoricalRecords()
     creado_por = models.ForeignKey(User,null=True,blank=True,on_delete=models.CASCADE)

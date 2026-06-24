@@ -36,20 +36,20 @@
 body{
     background: var(--fondo-base);
     color: var(--texto);
-    font-family: 'Inter', sans-serif !important;
+    font-family: 'Roboto Condensed', sans-serif !important;
 }
 
 h3, th, span{
-    font-family: 'Poppins', sans-serif !important;
+    font-family: 'Roboto Condensed', sans-serif !important;
 }
 
-/* NAVBAR / TITULO */
 .titulo{
-    height: 100px;
+    height: 200px;
     background: linear-gradient(90deg, var(--grad-1a), var(--grad-1b), var(--grad-1c));
     color: var(--texto);
     font-size:2.2rem;
     border-top: 10px solid var(--texto);
+
 }
 
 
@@ -83,7 +83,7 @@ h3, th, span{
 /* SECCION */
 .seccion{
     background-color: var(--fondo-panel);
-    padding-top:10px;
+    padding-top:20px;
 }
 
 .seccion {
@@ -355,4 +355,8 @@ h3, th, span{
   font-size: 12px;
   padding: 4px;
   border-radius: 4px;
+}
+
+.colorIconoMenu{
+    background-color:darkslategray !important;
 }

@@ -6,6 +6,17 @@
 
   <div style="display:flex;justify-content: flex-end;gap:20px;">
 
+    <a href="#" id="toggleFiltros">
+      <i class="fa fa-filter iconadd"></i>
+    </a>
+    {% if request.GET %}
+    <a href="{% url 'sectores' %}" title="Limpiar filtros">
+      <i class="fa fa-times"></i>
+    </a>
+    {% endif %}
+
+
+
      <a type="button"  href="{% url 'agregar_sector' %}" onclick=""><i class="fa fa-plus-square iconadd" aria-hidden="true"></i></a>
 
     <a href="#" id="btnModoSeleccionar">
@@ -25,41 +36,66 @@
     </a>
 
   </div>
-  
-  </br>
+
   <div class="cardTabla">
-  <form method="post" action="{% url 'eliminar_sector' %}" id="formEliminar">
-  {% csrf_token %}
-  </form>
-  <form method="post" action="{% url 'sectores_pdf' %}" id="formImprimir" target="_blank">
+    <form method="post" action="{% url 'eliminar_sector' %}" id="formEliminar">
     {% csrf_token %}
-  </form>
-  <div style="padding:5px;margin-bottom:15px;z-index:100">
-    <h3>Sectores</h3>
-  </div>
-    <div class="tabla-wrapper"  style="max-height: 1000px; overflow-y: auto;">
-    <table style="    border-collapse: separate;border-spacing: 0;">
+    </form>
+    <form method="post" action="{% url 'sectores_pdf' %}" id="formImprimir" target="_blank">
+      {% csrf_token %}
+    </form>
+    <div style="padding-top:10px;margin-bottom:0px;z-index:100">
+      <div class="tituloTabla">Sectores</div>
+    </div>
+
+  <div class="tabla-wrapper tablaActivos">
+
+    <form method="get" id="formFiltros">
+      <button type="submit" style="display:none;"></button>
+    <table style="border-collapse: separate;border-spacing: 0;">
       <thead style="position: sticky;top: 0;background: #0f1a2b;z-index: 100;">
       <tr>
-        <th class="col-select" style="display:none;"></th>
-        <th>Sectores</th>
+        <th class="col-select" style="display:none; width:5%;" >
+          <input type="checkbox" id="chkSelectAll">
+        </th>
+        <th>
+          Sectores
+          <div class="filtro-input">
+            <input type="text" name="sector"
+                  value="{{ filtros.sectores|default_if_none:'' }}"
+                  placeholder="Buscar">
+          </div>
+        
+        </th>
       </tr>
     </thead>
+    
     <tbody>
-      {% for sector in sectores %}
+      {% for sectores in sectores %}
       <tr>
         <td class="col-select" style="display:none;">
-          <input type="checkbox" class="chk" value="{{ sector.id }}">
+          <input type="checkbox" class="chk" value="{{ sectores.id }}">
         </td>
-        <td>{{ sector.sector }}</td>
+        <td>{{ sectores.sector }}</td>
       </tr>
       {% empty %}
       <tr><td colspan="9">No hay sectores.</td></tr>
       {% endfor %}
     </tbody>
   </table>
+</form>
 </div>
 </br>
 </br>
 </div>
+
+<script>
+  document.querySelectorAll('#formFiltros input[type="text"]').forEach(input => {
+      input.addEventListener('keyup', function(e) {
+          if (e.key === 'Enter') {
+              document.getElementById('formFiltros').submit();
+          }
+      });
+  });
+  </script>
 {% endblock %}
