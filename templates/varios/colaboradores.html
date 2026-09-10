@@ -4,41 +4,74 @@
 {% load static %}
 {% block varios %}   
 
-  <div style="display:flex;justify-content: flex-end;gap:10px;">
-    <a type="button"  href="{% url 'add_rol' %}" onclick=""><i class="fa fa-plus-square iconadd" aria-hidden="true"></i></a>
-    <a type="button"  href="#" onclick=""><i class="fa fa-trash iconsub" aria-hidden="true"></i></a>
-</div>
-  </br>
-<div class="cardTabla">
-  <h3>Usuarios</h3>
-  <div class="tabla-wrapper">
-    <table>
-      <thead>
-        <tr>
-          <th>Usuario</th>
-          <th>Nombre</th>
-          <th>Apellido</th>
-          <th>Email</th>
-          <th>Grupo</th>
-        </tr>
-      </thead>
-      <tbody>
-        {% for usuario in colaboradores %}
-        <tr>
-          <td>{{usuario.username }}</td>
-            <td>{{ usuario.firstname}}</td>
-            <td>{{ usuario.lastname}}</td>
-            <td>{{ usuario.email}}</td>
-            <td>{{ usuario.groups.first.name }}</td>
-        </tr>
-        {% empty %}
-        <tr><td colspan="9">No hay usuarios.</td></tr>
-        {% endfor %}
-      </tbody>
-    </table>
+<div class="row">
+  <div class="col-12 col-md-12">
+    <div class="d-flex gap-4 sepabotones" style="justify-content: flex-end;">
+      <a type="button"  href="{% url 'add_rol' %}" onclick=""><i class="fa fa-plus-square iconadd" aria-hidden="true"></i></a>
+      <a type="button"  href="#" onclick=""><i class="fa fa-trash iconsub" aria-hidden="true"></i></a>
+    </div>
+
+    <div class="cardTabla col-12 col-md-12" style="background-color:white">
+      <div style="padding-top:10px;margin-bottom:0px;z-index:100;font-weight: bold;">
+        <div class="tituloTabla">
+          Usuarios
+        </div>
+      </div>
+      <div>
+        <div class="table-responsive" style="padding-bottom:20px">
+          <table class="tabla1">
+            <thead style="position: sticky;top: 0;background: #0f1a2b;z-index: 100;">
+              <tr>
+                <th>Usuario</th>
+                <th>Nombre</th>
+                <th>Apellido</th>
+                <th>Email</th>
+                <th>Grupo</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for usuario in colaboradores %}
+              <tr>
+                <td style="
+                width: fit-content;
+                min-width: 50px;
+                max-width: 100px;
+                ">
+                {{usuario.username }}</td>
+                <td style="
+                  width: fit-content;
+                  min-width: 50px;
+                  max-width: 100px;
+                ">
+                {{ usuario.firstname}}</td>
+                <td style="
+                    width: fit-content;
+                    min-width: 50px;
+                    max-width: 100px;
+                ">
+                {{ usuario.lastname}}</td>
+                <td style="
+                    width: fit-content;
+                    min-width: 50px;
+                    max-width: 100px;
+                ">
+                {{ usuario.email}}</td>
+                <td style="
+                width: fit-content;
+                min-width: 50px;
+                max-width: 100px;
+                ">
+                {{ usuario.groups.first.name }}</td>
+              </tr>
+              {% empty %}
+              <tr><td colspan="9">No hay usuarios.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
   </div>
-</br>
-</br>
 </div>
 
 {% endblock %}

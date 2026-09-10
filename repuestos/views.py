@@ -1,6 +1,6 @@
 from django.shortcuts import render,redirect
 from .models import Proveedor,Tiporep,Repuestos,Unidades,Compras,Stock
-from .forms import ProveedorForm,UnidadForm,TipoRepForm,RepuestoForm,SearchLibroForm,StockForm
+from .forms import ProveedorForm,UnidadForm,TipoRepForm,RepuestoForm,SearchLibroForm,StockForm,ComprasForm
 from django.http import Http404
 from django.db.models import Q
 from repuestos.models import Repuestos
@@ -34,10 +34,10 @@ def repuesto(request):
 def edrepuesto(request,id):
     edrepuesto=get_object_or_404(Repuestos,id=id)
     if request.method=="POST":
-        form=RepuestoForm(request.POST,instance=edrepuesto)
+        form=RepuestoForm(request.POST,request.FILES,instance=edrepuesto)
         if form.is_valid():
             form.save()
-            return redirect('repuestos')
+            return redirect('repuesto')
     else:
         form=RepuestoForm(instance=edrepuesto)
         
@@ -56,12 +56,12 @@ def unidades(request):
     return render(request, 'repuestos/unidades.html', {'unidades': unidades})
 
 def compras(request):
-    compras = Compras.objects.all().order_by('articulo')
+    compras = Compras.objects.all().order_by('id')
     return render(request, 'repuestos/compras.html', {'compras': compras})
 
 def add_proveedor(request):
     if request.method == "POST":
-        form = ProveedorForm(request.POST)
+        form = ProveedorForm(request.POST,request.FILES)
         if form.is_valid():
             form.save()
             return redirect('proveedores')  
@@ -69,6 +69,20 @@ def add_proveedor(request):
         form = ProveedorForm()
 
     return render(request, 'repuestos/add_proveedor.html', {'form': form})
+
+
+def add_compra(request):
+    if request.method == "POST":
+        form = ComprasForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('compras')  
+    else:
+        form = ComprasForm()
+
+    return render(request, 'repuestos/add_compra.html', {'form': form})
+
+
 
 def add_stock1(request,id=None):
     ordencorrectivo = get_object_or_404(Correctivo, pk=id)
@@ -311,3 +325,56 @@ def repuestos_grafico_ajax(request):
         'labels': labels,
         'values': values
     })
+
+
+def ed_stock(request, id):
+    item = get_object_or_404(Stock, id=id)
+
+    if request.method == "POST":
+        form = StockForm(request.POST, instance=item)
+        if form.is_valid():
+            form.save()
+            return redirect('stock')  # Cambia según tu proyecto
+    else:
+        form = StockForm(instance=item)
+
+    return render(request, 'repuestos/ed_stock.html', {'form': form})
+
+def edtiporep(request, id):
+    item = get_object_or_404(Tiporep, id=id)
+
+    if request.method == "POST":
+        form = TipoRepForm(request.POST, instance=item)
+        if form.is_valid():
+            form.save()
+            return redirect('tiporep')  # Cambia según tu proyecto
+    else:
+        form =  TipoRepForm(instance=item)
+
+    return render(request, 'repuestos/edtiporep.html', {'form': form})
+
+def edcompras(request, id):
+    item = get_object_or_404(ComprasForm, id=id)
+
+    if request.method == "POST":
+        form = ComprasForm(request.POST, instance=item)
+        if form.is_valid():
+            form.save()
+            return redirect('compras')  # Cambia según tu proyecto
+    else:
+        form =  ComprasForm(instance=item)
+
+    return render(request, 'repuestos/edcompras.html', {'form': form})
+
+def edproveedor(request, id):
+    item = get_object_or_404(Proveedor, id=id)
+
+    if request.method == "POST":
+        form = ProveedorForm(request.POST, instance=item)
+        if form.is_valid():
+            form.save()
+            return redirect('proveedores')  
+    else:
+        form =  ProveedorForm(instance=item)
+
+    return render(request, 'repuestos/edproveedor.html', {'form': form})

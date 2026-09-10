@@ -58,3 +58,13 @@ class Ordenprog(models.Model):
     def __str__(self):
         return f" {self.activo} - {self.tarea} ({self.fecha_generada})"
 
+class OrdenParcial(models.Model):
+    idordenprog=models.ForeignKey(Ordenprog,on_delete=models.DO_NOTHING,null=True, blank=True)
+    registro=models.ForeignKey(settings.AUTH_USER_MODEL,on_delete=models.DO_NOTHING,null=True, blank=True)
+    fechainicio=models.DateTimeField(null=True, blank=True)
+    fechafin=models.DateTimeField(null=True, blank=True)
+    comentarios=models.CharField(max_length=250,null=True, blank=True)
+
+    def __str__(self):
+        return self.idordenprog
+    

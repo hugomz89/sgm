@@ -4,92 +4,111 @@
 {% load static %}
 {% block activos %}   
 
-  <div style="display:flex;justify-content: flex-end;gap:20px;">
+<div class="row">
+  <div class="d-flex">
+    <div class="col-12 col-md-12 mx-auto">
 
-    <a href="#" id="toggleFiltros">
-      <i class="fa fa-filter iconadd"></i>
-    </a>
-    {% if request.GET %}
-    <a href="{% url 'celdas' %}" title="Limpiar filtros">
-      <i class="fa fa-times"></i>
-    </a>
-    {% endif %}
+      <div class="d-flex gap-4 sepabotones" style="justify-content: flex-end;">
 
-     <a type="button"  href="{% url 'agregar_celda' %}" onclick=""><i class="fa fa-plus-square iconadd" aria-hidden="true"></i></a>
+        <a href="#" id="toggleFiltros">
+          <i class="fa fa-filter iconadd"></i>
+        </a>
+        {% if request.GET %}
+        <a href="{% url 'celdas' %}" title="Limpiar filtros">
+          <i class="fa fa-times iconadd"></i>
+        </a>
+        {% endif %}
 
-    <a href="#" id="btnModoSeleccionar">
-      <i class="fa-solid fa-square-check" aria-hidden="true"style="color:rgba(29, 237, 252, 1)"></i>
-    </a>
+        <a type="button"  href="{% url 'agregar_celda' %}" onclick=""><i class="fa fa-plus-square iconadd" aria-hidden="true"></i></a>
 
-    <a href="#" id="btnImprimir">
-      <i class="fa fa-print iconadd" aria-hidden="true"style="color:rgba(255, 255, 255, 1)"></i>
-    </a>
-    {% if user.is_superuser %}
-    <a href="{% url 'importar_activos' %}">
-      <i class="fa fa-upload iconadd" aria-hidden="true" style="color:green"></i>
-    </a>
-    {% endif %}
-    <a href="#" id="btnConfirmarEliminar">
-      <i class="fa fa-trash iconadd" aria-hidden="true" style="color:rgba(252, 29, 48, 1)"></i>
-    </a>
-  </div>
+        <a href="#" id="btnModoSeleccionar">
+          <i class="fa-solid fa-square-check iconadd" aria-hidden="true"style="color:rgba(29, 237, 252, 1)"></i>
+        </a>
 
-  <div class="cardTabla" style="height:95%">
-  <form method="post" action="{% url 'eliminar_celda' %}" id="formEliminar">
-  {% csrf_token %}
-  </form>
-  <form method="post" action="{% url 'celdas_pdf' %}" id="formImprimir" target="_blank">
-    {% csrf_token %}
-  </form>
-  <div style="padding-top:10px;margin-bottom:0px;z-index:100;font-weight: bold;">
-    <div class="tituloTabla">Celdas</div>
-  </div>
+        <a href="#" id="btnImprimir">
+          <i class="fa fa-print iconadd" aria-hidden="true"style="color:rgba(255, 255, 255, 1)"></i>
+        </a>
+        {% if user.is_superuser %}
+        <a href="{% url 'importar_activos' %}">
+          <i class="fa fa-upload iconadd" aria-hidden="true" style="color:green"></i>
+        </a>
+        {% endif %}
+        <a href="#" id="btnConfirmarEliminar">
+          <i class="fa fa-trash iconadd" aria-hidden="true" style="color:rgba(252, 29, 48, 1)"></i>
+        </a>
+      </div>
 
-  <div class="tabla-wrapper tablaActivos">
+      <div class="cardTabla col-12 col-md-12" style="background-color:white">
 
-    <form method="get" id="formFiltros">
-      <button type="submit" style="display:none;"></button>
-    <table style="border-collapse: separate;border-spacing: 0;">
+        <form method="post" action="{% url 'eliminar_celda' %}" id="formEliminar">
+        {% csrf_token %}
+        </form>
 
-      <thead style="position: sticky;top: 0;background: #0f1a2b;z-index: 100;">
-        <tr>
-          <th class="col-select" style="display:none; width:5%;" >
-            <input type="checkbox" id="chkSelectAll">
-          </th>
-          <th style="width:25%">Celda
-            <div class="filtro-input">
-              <input type="text" name="celda"
-                    value="{{ filtros.celdas|default_if_none:'' }}"
-                    placeholder="Buscar">
-            </div>
-          </th>
-          <th style="width:75%">Observaciones</th>
-        </tr>
-      </thead>
+        <form method="post" action="{% url 'celdas_pdf' %}" id="formImprimir" target="_blank">
+          {% csrf_token %}
+        </form>
 
-      <tbody>
-        {% for celda in celdas %}
-        <tr>
-            <td class="col-select" style="display:none;">
-              <input type="checkbox" class="chk" value="{{ celda.id }}">
-            </td>
-            <td>
-              <a type="button" href="{% url 'ed_celda' celda.id %}">{{ celda.celda }}</a>
-            </td>
-          <td>{{ celda.comentario }}</td>
-        </tr>
-        {% empty %}
-        <tr><td colspan="4">No hay celdas.</td></tr>
-        {% endfor %}
-      </tbody>
-    </table>
-  </form>
+        <div style="padding-top:10px;margin-bottom:0px;z-index:100;font-weight: bold;">
+          <div class="tituloTabla">
+            Celdas
+          </div>
+        </div>
+
+        <div>
+          <form method="get" id="formFiltros">
+            <button type="submit" style="display:none;"></button>
+            <div class="table-responsive" style="padding-bottom:20px">
+              <table class="tabla1">
+                <thead style="position: sticky;top: 0;background: #0f1a2b;z-index: 100;">
+                  <tr>
+                    <th class="col-select" style="display:none; width:5%;" >
+                      <input type="checkbox" id="chkSelectAll">
+                    </th>
+                    <th style="width:25%">Celda
+                      <div class="filtro-input">
+                        <input type="text" name="celda"
+                              value="{{ filtros.celdas|default_if_none:'' }}"
+                              placeholder="Buscar">
+                      </div>
+                    </th>
+                    <th style="width:75%">Observaciones</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  {% for celda in celdas %}
+                  <tr>
+                      <td class="col-select" style="display:none;">
+                        <input type="checkbox" class="chk" value="{{ celda.id }}">
+                      </td>
+                      <td style="
+                          width: fit-content;
+                          min-width: 50px;
+                          max-width: 100px;
+                      ">
+                        <a style="color:white"  type="button" href="{% url 'ed_celda' celda.id %}">{{ celda.celda }}</a>
+                      </td>
+                      <td style="
+                          width: fit-content;
+                          min-width: 50px;
+                          max-width: 100px;
+                      ">
+                      {{ celda.comentario }}</td>
+                  </tr>
+                  {% empty %}
+                  <tr><td colspan="4">No hay celdas.</td></tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>  
+          </form>
+        </div>
+      </div>
+
     </div>
-    </br>
-    </br>
+    
   </div>
-
-
+</div>
   <script>
     document.querySelectorAll('#formFiltros input[type="text"]').forEach(input => {
         input.addEventListener('keyup', function(e) {

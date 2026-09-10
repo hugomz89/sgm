@@ -20,4 +20,5 @@ urlpatterns = [
     path('ed_matrizgut/<int:id>/', views.ed_matrizgut, name='ed_matrizgut'),  
     path('ed_accion/<int:id>/', views.ed_accion, name='ed_accion'),  
     path('ed_planaccion/<int:id>/', views.ed_planaccion, name='ed_planaccion'),  
+    path("importar_gut/", views.importar_gut, name="importar_activos"),
 ]

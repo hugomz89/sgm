@@ -1,0 +1,119 @@
+{% extends "layout.html" %}
+{% block title %}ORDENES MP{% endblock %}
+{% load i18n %}
+{% load static %}
+{% block preventivo %}   
+
+
+<div class="row">
+  <div class="col-12 col-md-12">
+    <div class="d-flex gap-4 sepabotones" style="justify-content: flex-end;">
+      <a href="#" id="toggleFiltros">
+        <i class="fa fa-filter iconadd"></i>
+      </a>
+      {% if request.GET %}
+      <a href="{% url 'activos' %}" title="Limpiar filtros">
+        <i class="fa fa-times iconadd"></i>
+      </a>
+      {% endif %}
+
+      <a type="button"  href="{% url 'add_ordenesprog' %}" onclick=""><i class="fa fa-plus-square iconadd" aria-hidden="true"></i></a>
+
+      <a href="#" id="btnModoSeleccionar">
+        <i class="fa-solid fa-square-check iconadd" aria-hidden="true"style="color:rgba(29, 237, 252, 1)"></i>
+      </a>
+
+      <a href="#" id="btnImprimir">
+        <i class="fa fa-print iconadd" aria-hidden="true"style="color:rgba(255, 255, 255, 1)"></i>
+      </a>
+      {% if user.is_superuser %}
+      <a href="{% url 'importar_activos' %}">
+        <i class="fa fa-upload iconadd" aria-hidden="true" style="color:green"></i>
+      </a>
+      {% endif %}
+      <a href="#" id="btnConfirmarEliminar">
+        <i class="fa fa-trash iconadd" aria-hidden="true" style="color:rgba(252, 29, 48, 1)"></i>
+      </a>
+    </div>
+
+
+    <div class="cardTabla col-12 col-md-12" style="background-color:white">
+      <form method="post" action="{% url 'eliminar_activos' %}" id="formEliminar">
+        {% csrf_token %}
+      </form>
+      <form method="post" action="{% url 'activos_pdf' %}" id="formImprimir" target="_blank">
+        {% csrf_token %}
+      </form>
+      <div class="d-flex align-items-center gap-3 p-3" style="padding-top:10px;margin-bottom:0px;z-index:100;font-weight: bold;">
+        <div class="tituloTabla">Cierres parciales</div>
+        <a class="btn btn-dark btnLogin" href="{% url 'ordenesprog' %}">Ord. programadas</a>
+        <a class="btn btn-dark btnLogin" href="{% url 'ordenescolaborador' %}">Ord.colaborador </a>
+      </div>
+
+      <div>
+        <form method="get" id="formFiltros">
+          <button type="submit" style="display:none;"></button>
+          <div class="table-responsive" style="padding-bottom:20px">
+            <table class="tabla1">
+              <thead style="position: sticky;top: 0;background: #0f1a2b;z-index: 100;">
+                  <tr>
+                    <th class="col-select" style="display:none; width:5%;" >
+                      <input type="checkbox" id="chkSelectAll">
+                    </th>
+                    <th >Id Orden</th>
+                    <th>Registró</th>         
+                    <th>Fecha inicio</th>
+                    <th>Fecha fin</th>        
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for ordenparcial in ordenesparciales %}
+                    <tr>
+                      <td class="col-select" style="display:none;">
+                        <input type="checkbox" class="chk" value="{{ activo.id }}">
+                      </td>
+                        <td>
+                            {{ordenparcial.idordenprog}}
+                        </td>
+                        <td style="
+                            width: fit-content;
+                            min-width: 50px;
+                            max-width: 100px;
+                        ">
+                          {{ ordenparcial.registro }}</td>
+                        <td style="
+                            width: fit-content;
+                            min-width:50px;
+                            max-width: 100px;
+                        ">
+                          {{ordenparcial.ordenesprog.fecha_inicio|date:"d/m/Y H:i:s" }}</td>
+                        <td style="
+                            width: fit-content;
+                            min-width:50px;
+                            max-width: 100px;
+                        ">
+                          {{ ordenparcial.ordenesprog.fecha_fin|date:"d/m/Y H:i:s" }}</td>
+
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="4">No hay activos.</td></tr>
+                  {% endfor %}
+                </tbody>
+            </table>
+          </div>
+        </form>
+      </div>
+    </div>  
+  </div>
+</div>
+
+  <script>
+    document.querySelectorAll('#formFiltros input[type="text"]').forEach(input => {
+        input.addEventListener('keyup', function(e) {
+            if (e.key === 'Enter') {
+                document.getElementById('formFiltros').submit();
+            }
+        });
+    });
+    </script>
+{% endblock %}

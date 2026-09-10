@@ -44,6 +44,7 @@ urlpatterns = [
     path('notificaciones/', include('notificaciones.urls')),
     path('correctivo/', include('correctivo.urls')),
     path('programadas/',include('programadas.urls')),
+    path('tpm/',include('tpm.urls')),
     path('presentacion/',include('presentacion.urls')),
     path('api/',include('api.urls')),
     path('api/login/', ObtainAuthToken.as_view()),

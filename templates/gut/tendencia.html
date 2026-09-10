@@ -4,39 +4,79 @@
 {% load static %}
 {% block gut %}   
 
-  <div style="display:flex;justify-content: flex-end;gap:10px;">
-    <a type="button"  href="{% url 'add_tendencia' %}" onclick=""><i class="fa fa-plus-square iconadd" aria-hidden="true"></i></a>
-    <a type="button"  href="#" onclick=""><i class="fa fa-trash iconsub" aria-hidden="true"></i></a>
-  </div>
-  </br>
-  <div class="cardTabla">
-    <h3>Tendencia</h3>
-    <div class="tabla-wrapper">
-      <table>
-      <thead>
-        <tr>
-          <th>Tendencia</th>
-          <th>Valor</th>
-          <th>Obervaciones</th>
-        </tr>
-      </thead>
-      <tbody>
-        {% for tendencia in tendencias %}
-        <tr>
-          <td>
-            <a type="button" href="{% url 'ed_tendencia' tendencia.id %}">{{ tendencia.tendencia }}</a>
-          </td>
-          <td>{{ tendencia.valor }}</td>
-          <td>{{ tendencia.observaciones }}</td>
-        </tr>
-        {% empty %}
-        <tr><td colspan="9">No hay celdas.</td></tr>
-        {% endfor %}
-      </tbody>
-      </table>
-    </div>
-    </br>
-    </br>
-    </div>
 
+<div class="row">
+  <div class="d-flex">
+    <div class="col-12 col-md-12 mx-auto">
+
+      <div style="display:flex;justify-content: flex-end;gap:20px;">
+        
+        <a href="#" id="toggleFiltros">
+          <i class="fa fa-filter iconadd fuente"></i>
+        </a>
+        {% if request.GET %}
+        <a href="{% url 'activos' %}" title="Limpiar filtros">
+          <i class="fa fa-times iconadd"></i>
+        </a>
+        {% endif %}
+
+        <a type="button"  href="{% url 'add_tendencia' %}" onclick="">
+          <i class="fa fa-plus-square iconadd" aria-hidden="true"></i>
+        </a>
+        <a href="#" id="btnModoSeleccionar">
+          <i class="fa-solid fa-square-check iconadd" aria-hidden="true"style="color:rgba(29, 237, 252, 1)"></i>
+        </a>
+
+        <a href="#" id="btnImprimir">
+          <i class="fa fa-print iconadd" aria-hidden="true"style="color:rgba(255, 255, 255, 1)"></i>
+        </a>
+        {% if user.is_superuser %}
+        <a href="{% url 'importar_activos' %}">
+          <i class="fa fa-upload iconadd" aria-hidden="true" style="color:green"></i>
+        </a>
+        {% endif %}
+        <a href="#" id="btnConfirmarEliminar">
+          <i class="fa fa-trash iconadd" aria-hidden="true" style="color:rgba(252, 29, 48, 1)"></i>
+        </a>  
+      </div>
+
+      <div class="cardTabla">
+        <div style="padding-top:10px;margin-bottom:0px;z-index:100;font-weight: bold;">
+          <div class="tituloTabla">
+              Tendencia
+          </div>
+        </div>
+        <div>
+          <form method="get" id="formFiltros">
+            <button type="submit" style="display:none;"></button>
+            <div class="table-responsive" style="padding-bottom:20px">
+              <table class="tabla1">
+                <thead>
+                  <tr>
+                    <th>Tendencia</th>
+                    <th>Valor</th>
+                    <th>Obervaciones</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for tendencia in tendencias %}
+                  <tr>
+                    <td>
+                      <a type="button" href="{% url 'ed_tendencia' tendencia.id %}">{{ tendencia.tendencia }}</a>
+                    </td>
+                    <td>{{ tendencia.valor }}</td>
+                    <td>{{ tendencia.observaciones }}</td>
+                  </tr>
+                  {% empty %}
+                  <tr><td colspan="9">No hay registros.</td></tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 {% endblock %}

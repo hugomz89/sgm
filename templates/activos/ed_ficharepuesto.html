@@ -4,17 +4,70 @@
 {% load static %}
 {% block activos %}  
 
-<div class="cardTabla formagrupador">
-    <h3>Editar repuesto de ficha de máquina</h3>
-    <br>
-    <form method="POST">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <br>
-        <button class="btn btn-primary btnLogin" type="submit">Guardar cambios</button>
-    </form>
-    <br>
-    <a class="btn btn-dark btnLogin" href="{% url 'ficharepuesto' %}">Cancelar</a>
+
+<div class="row">
+    <div class="d-flex col-12 col-md-5 mx-auto">
+        <div class="cardTabla col-12 col-md-12">
+            <div class="col-12 col-md-12 pt-2 pb-2">
+                <div class="fs-3 fw-bold">Editar FICHA</div>
+            </div>
+            <form class="col-12 col-md-12" method="POST">
+                {% csrf_token %}
+                <div class="col-12 col-md-12 pb-3 mx-auto gap-2 stockadd">
+                    <div class="col-12 col-md-6 pb-3">
+                        Activo
+                        {{form.activo}}
+                    </div>
+                </div>
+                <div class="col-12 col-md-12 pb-3 mx-auto gap-2 stockadd">
+                    <div class="col-12 col-md-12 pb-3">
+                        Repuesto
+                        {{form.repuesto}}
+                    </div>
+                </div>
+                <div class="d-flex col-12 col-md-12 pb-2 mx-auto gap-2 stockadd">
+                    <div class="col-12 col-md-3 pb-2">
+                       Cantidad
+                        {{form.cantidad}}
+                    </div>
+                    <div class="col-12 col-md-9 pb-2">
+                        Aplicación
+                        {{form.aplicacion}}
+                    </div>
+                </div>
+                <div class="col-12 col-md-12 pb-3 mx-auto gap-2 stockadd">
+                    <div class="col-12 col-md-12 pb-3">
+                       Observaciones
+                        {{form.observaciones}}
+                    </div>
+                </div>
+                <div class="d-flex col-12 col-md-12 pb-2">
+                    {% if form.fecha.errors %}
+                        <div class="text-danger">{{ field.errors }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="d-flex col-12 col-md-12 mx-auto justify-content-center gap-2 p-3 stockadd">
+                    <div>
+                        <button class="btn btn-primary btnLogin" type="submit">Guardar cambios</button>
+                    </div>
+                    <br>
+                    <div>
+                        <a class="btn btn-dark btnLogin" href="{% url 'ficharepuesto' %}">Volver</a>
+                    </div>
+                </div>
+            </form>
+            <div class="d-flex col-12 col-md-12 mx-auto justify-content-center">
+                {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }} alert-dismissible fade show auto-close">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+            </div>
+        </div> 
+    </div>
 </div>
 
 {% endblock %}

@@ -24,12 +24,24 @@ def edpreventivo(request, id):
         form = PreventivoForm(request.POST, instance=item)
         if form.is_valid():
             form.save()
-            return redirect('planmp')  # Cambia según tu proyecto
+            return redirect('planmp') 
     else:
         form =  PreventivoForm(instance=item)
 
     return render(request, 'preventivo/edpreventivo.html', {'form': form})
 
+def edrepuestosplanmp(request, id):
+    item = get_object_or_404(RepuestosPlanMp, id=id)
+
+    if request.method == "POST":
+        form = RepuestosplanmpForm(request.POST, instance=item)
+        if form.is_valid():
+            form.save()
+            return redirect('repuestosplanmp') 
+    else:
+        form =  RepuestosplanmpForm(instance=item)
+
+    return render(request, 'preventivo/edrepuestosplanmp.html', {'form': form})
 
 def origen(request):
     origenes = Origen.objects.all().order_by('origen')

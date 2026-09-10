@@ -3,32 +3,35 @@
 {% load static %}
 {% load i18n %}
 {% block usuarios %}
-<div class="cardTabla col-12 col-md-9">
-<div id="cont_login" class="container-fluid login-wrapper">
-  <div id="card_login" class="login-card">
-    <h1>Iniciar sesión</h1>
+<div class="row">
+  <div class="d-flex col-12 col-md-6 p-4 mx-auto">
+    <div class="cardTabla">
+      <div id="cont_login" class="container-fluid login-wrapper">
+        <div id="card_login" class="login-card p-4">
+          <div class="pt-2 pb-2 fs-3 fw-bold">Iniciar sesión</div>
 
-    {% if error_message %}
-      <div class="alert alert-danger" role="alert">
-        {{ error_message }}
-      </div>
-    {% endif %}
+          {% if error_message %}
+            <div class="alert alert-danger" role="alert">
+              {{ error_message }}
+            </div>
+          {% endif %}
 
-    <form id="formulario_login" method="POST" action="">
-      {% csrf_token %}
-      <div class="label_input mb-3">
-        <label for="username" class="form-label">Usuario</label> 
-        <input id="username" type="text" class="form-control"  size="50" maxlength="10" name="username" placeholder="Ingresa tu usuario" required>
+          <form id="formulario_login" method="POST" action="">
+            {% csrf_token %}
+            <div class="label_input mb-3">
+              <label for="username" class="form-label">Usuario</label> 
+              <input id="username" type="text" class="form-control"  size="50" maxlength="10" name="username" placeholder="Ingresa tu usuario" required>
+            </div>
+            <div class="label_input mb-3">
+              <label for="password" class="form-label">Contraseña</label>
+              <input type="password" class="form-control" id="password" name="password" placeholder="Ingresa tu contraseña" required>
+            </div>
+            </br>
+            <button type="submit" class="btn btn-dark btnLogin">Entrar</button>
+          </form>
+        </div>
       </div>
-      <div class="label_input mb-3">
-        <label for="password" class="form-label">Contraseña</label>
-        <input type="password" class="form-control" id="password" name="password" placeholder="Ingresa tu contraseña" required>
-      </div>
-      </br>
-      <button type="submit" class="btn btn-dark btnLogin">Entrar</button>
-    </form>
+    </div>
   </div>
-</div>
-</br>
 </div>
 {% endblock %}

@@ -3,76 +3,127 @@
 {% load i18n %}
 {% load static %}
 {% block repuestos %}  
-<div style="display:flex;justify-content: flex-end;gap:10px;">
-  <a type="button"  href="{% url 'add_proveedor' %}" onclick=""><i class="fa fa-plus-square iconadd" aria-hidden="true"></i></a>
-  <a type="button"  href="#" onclick=""><i class="fa fa-trash iconsub" aria-hidden="true"></i></a>
-  <a href="#" id="btnModoSeleccionar">
-    <i class="fa-solid fa-square-check" aria-hidden="true"style="color:rgba(29, 237, 252, 1)"></i>
-  </a>
 
-  <a href="#" id="btnImprimir">
-    <i class="fa fa-print iconadd" aria-hidden="true"style="color:rgba(255, 255, 255, 1)"></i>
-  </a>
-  {% if user.is_superuser %}
-  <a href="{% url 'importar_activos' %}">
-    <i class="fa fa-upload iconadd" aria-hidden="true" style="color:green"></i>
-  </a>
-  {% endif %}
-  <a href="#" id="btnConfirmarEliminar">
-    <i class="fa fa-trash iconadd" aria-hidden="true" style="color:rgba(252, 29, 48, 1)"></i>
-  </a>
+
+<div class="row">
+  <div class="col-12 col-md-12">
+    <div class="d-flex gap-4 sepabotones" style="justify-content: flex-end;">
+      <a type="button"  href="{% url 'add_proveedor' %}" onclick=""><i class="fa fa-plus-square iconadd" aria-hidden="true"></i></a>
+      <a type="button"  href="#" onclick=""><i class="fa fa-trash iconsub" aria-hidden="true"></i></a>
+      <a href="#" id="btnModoSeleccionar">
+        <i class="fa-solid fa-square-check" aria-hidden="true"style="color:rgba(29, 237, 252, 1)"></i>
+      </a>
+      <a href="#" id="btnImprimir">
+        <i class="fa fa-print iconadd" aria-hidden="true"style="color:rgba(255, 255, 255, 1)"></i>
+      </a>
+      {% if user.is_superuser %}
+      <a href="{% url 'importar_activos' %}">
+        <i class="fa fa-upload iconadd" aria-hidden="true" style="color:green"></i>
+      </a>
+      {% endif %}
+      <a href="#" id="btnConfirmarEliminar">
+        <i class="fa fa-trash iconadd" aria-hidden="true" style="color:rgba(252, 29, 48, 1)"></i>
+      </a>
+    </div>
+
+
+    <div class="cardTabla col-12 col-md-12" style="background-color:white">
+
+      <form method="post" action="{% url 'eliminar_repuestos' %}" id="formEliminar">
+        {% csrf_token %}
+      </form>
+      <form method="post" action="{% url 'repuestos_pdf' %}" id="formImprimir" target="_blank">
+        {% csrf_token %}
+      </form>
+
+      <div style="padding-top:10px;margin-bottom:0px;z-index:100;font-weight: bold;">
+        <div class="tituloTabla">
+          Proveedores
+        </div>
+      </div>
+
+      <div>
+        <div class="table-responsive" style="padding-bottom:20px">
+          <table class="tabla1">
+            <thead style="position: sticky;top: 0;background: #0f1a2b;z-index: 100;">
+              <tr>
+                <th>Proveedores</th>
+                <th>Razon social</th>
+                <th>CUIT</th>
+                <th>Contacto</th>
+                <th>Teléfono 1</th>
+                <th>Teléfono 2</th>
+                <th>Email 1</th>
+                <th>Email 2</th>
+                <th>Observaciones</th>
+              </tr>
+            </thead>
+            <tbody>
+            {% for proveedor in proveedores %}
+              <tr>
+                <td style="
+                width: fit-content;
+                min-width: 50px;
+                max-width: 150px;
+            ">
+                   <a type="button" href="{% url 'edproveedor' proveedor.id %}">{{ proveedor.proveedor }}</a></td>
+                  <td style="
+                  width: fit-content;
+                  min-width: 50px;
+                  max-width: 150px;
+              ">
+                  {{ proveedor.razonsocial }}</td>
+                  <td style="
+                  width: fit-content;
+                  min-width: 50px;
+                  max-width: 150px;
+              ">
+                  {{ proveedor.cuit }}</td>
+                  <td style="
+                  width: fit-content;
+                  min-width: 50px;
+                  max-width: 150px;
+              ">
+                  {{ proveedor.contacto }}</td>
+                  <td style="
+                  width: fit-content;
+                  min-width: 50px;
+                  max-width: 150px;
+              ">
+                  {{ proveedor.telefono1 }}</td>
+                  <td style="
+                  width: fit-content;
+                  min-width: 50px;
+                  max-width: 150px;
+              ">
+                  {{ proveedor.telefono2 }}</td>
+                  <td style="
+                  width: fit-content;
+                  min-width: 50px;
+                  max-width: 150px;
+              ">
+                  {{ proveedor.email1 }}</td>
+                  <td style="
+                  width: fit-content;
+                  min-width: 50px;
+                  max-width: 150px;
+              ">
+                  {{ proveedor.email2 }}</td>
+                  <td style="
+                  width: fit-content;
+                  min-width: 50px;
+                  max-width: 150px;
+              ">
+                  {{ proveedor.observaciones }}</td>
+              </tr>
+              {% empty %}
+              <tr><td colspan="9">No existen registros.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+      </div>
+  </div>
 </div>
-
-
-<div class="cardTabla" style="height:95%">
-
-  <form method="post" action="{% url 'eliminar_repuestos' %}" id="formEliminar">
-    {% csrf_token %}
-  </form>
-  <form method="post" action="{% url 'repuestos_pdf' %}" id="formImprimir" target="_blank">
-    {% csrf_token %}
-  </form>
-
-  <div style="padding-top:10px;margin-bottom:0px;z-index:100;font-weight:bold">
-    <div class="tituloTabla">Proveedores</div>
-  </div>
-
-  <div class="tabla-wrapper tablaActivos">
-    <table  style="border-collapse: separate;border-spacing: 0;">
-
-      <thead style="position: sticky;top: 0;background: #0f1a2b;z-index: 100;" >
-        <tr>
-          <th>Proveedores</th>
-          <th>Razon social</th>
-          <th>CUIT</th>
-          <th>Contacto</th>
-          <th>Teléfono 1</th>
-          <th>Teléfono 2</th>
-          <th>Email 1</th>
-          <th>Email 2</th>
-          <th>Observaciones</th>
-        </tr>
-      </thead>
-      <tbody>
-      {% for proveedor in proveedores %}
-        <tr>
-          <td>{{ proveedor.proveedor }}</td>
-          <td>{{ proveedor.razonsocial }}</td>
-          <td>{{ proveedor.cuit }}</td>
-          <td>{{ proveedor.contacto }}</td>
-          <td>{{ proveedor.telefono1 }}</td>
-          <td>{{ proveedor.telefono2 }}</td>
-          <td>{{ proveedor.email1 }}</td>
-          <td>{{ proveedor.email2 }}</td>
-          <td>{{ proveedor.observaciones }}</td>
-        </tr>
-        {% empty %}
-        <tr><td colspan="9">No existen registros.</td></tr>
-        {% endfor %}
-      </tbody>
-    </table>
-  </div>
-</br>
-</br>
+</div>
 </div>
 {% endblock %}   

@@ -52,3 +52,5 @@ class PlanaccionForm(forms.ModelForm):
         fields = "__all__"
 
 
+class ImportExcelForm(forms.Form):
+    archivo = forms.FileField(label="Selecciona un archivo Excel (.xlsx)")

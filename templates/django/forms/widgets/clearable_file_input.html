@@ -1,0 +1,24 @@
+{% if widget.is_initial %}
+<p>
+    Imagen actual:
+    <a href="{{ widget.value.url }}" target="_blank">
+        {{ widget.value.name }}
+    </a>
+</p>
+
+{% if not widget.required %}
+<label>
+    <input type="checkbox"
+           name="{{ widget.checkbox_name }}"
+           id="{{ widget.checkbox_id }}">
+    Eliminar imagen
+</label>
+{% endif %}
+<br>
+<label>Cambiar imagen:</label>
+{% endif %}
+
+<input
+    type="file"
+    name="{{ widget.name }}"
+    {% include "django/forms/widgets/attrs.html" %}>

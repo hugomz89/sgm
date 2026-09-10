@@ -49,5 +49,9 @@ class MotivoFallaForm(forms.ModelForm):
     class Meta:
         model = MotivoFalla
         fields = '__all__'
+        widgets={
+            'motivo': forms.TextInput(attrs={'rows': 2,'class': 'form-control'}),
+            'observaciones': forms.Textarea(attrs={'rows': 2,'class': 'form-control'})
+        }
 
 

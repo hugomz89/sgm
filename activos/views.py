@@ -155,7 +155,7 @@ def agrupador(request):
 @login_required
 def agregar(request):
     if request.method == "POST":
-        form = ItemForm(request.POST)
+        form = ItemForm(request.POST,request.FILES)
 
         if form.is_valid():
             activo = form.save(commit=False)
@@ -240,7 +240,7 @@ def editar_item(request, id):
     item = get_object_or_404(Activo, id=id)
 
     if request.method == "POST":
-        form = ItemForm(request.POST, instance=item)
+        form = ItemForm(request.POST,request.FILES, instance=item)
         if form.is_valid():
             form.save()
             return redirect('activos')  # Cambia según tu proyecto

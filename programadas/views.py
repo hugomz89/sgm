@@ -1,13 +1,22 @@
 from django.shortcuts import render, redirect, get_object_or_404
-from programadas.models import Ordenprog
+from programadas.models import Ordenprog,OrdenParcial
 from preventivo.models import RepuestosPlanMp
-from .forms import OrdenprogForm
+from .forms import OrdenprogForm,OrdenParcialForm
 from django.shortcuts import get_object_or_404, redirect
 from django.http import Http404
 
 def ordenprog(request):
     ordenesprog = Ordenprog.objects.all().order_by('-id')
     return render(request, 'programadas/ordenesprog.html', {'ordenesprog': ordenesprog})
+
+def ordenparcial(request):
+    ordenparciales = OrdenParcial.objects.all().order_by('-id')
+    return render(request, 'programadas/ordenesparciales.html', {'ordenesparciales': ordenparciales})
+
+def ordenparcialid(request,id):
+    print(id)
+    ordenparciales = OrdenParcial.objects.filter(idordenprog=id).order_by('-id')
+    return render(request, 'programadas/ordenesparciales.html', {'ordenesparciales': ordenparciales})
 
 def edordenesprog(request, id):
     item = get_object_or_404(Ordenprog, id=id)
@@ -85,3 +94,29 @@ def add_ordenesprog(request):
         form = OrdenprogForm()
 
     return render(request, 'programadas/add_ordenesprog.html', {'form': form})
+
+
+def add_ordenparcial(request,id=None):
+    ordenparcial = get_object_or_404(Ordenprog, pk=id)
+    print(ordenparcial.id)
+    if request.method == "POST":
+        form = OrdenParcialForm(request.POST)
+        if form.is_valid():
+            orden = form.save(commit=False)
+            orden.idordenprog = ordenparcial
+            orden.registro = request.user
+            orden.save()
+            print(ordenparcial.id)
+            return redirect('ordenesparcialesid',id=ordenparcial.id)
+    else:
+        form = OrdenParcialForm()
+        
+
+    return render(
+        request,
+        'programadas/add_ordenparcial.html',
+        {
+            'form': form,
+            'ordencorrect': ordenparcial.id,
+        }
+    )

@@ -4,6 +4,9 @@ from programadas import views
 
 urlpatterns = [
     path('ordenesprog', views.ordenprog, name='ordenesprog'),
+    path('ordenesparciales', views.ordenparcial, name='ordenesparciales'),
+    path('ordenesparciales/<int:id>/', views.ordenparcialid, name='ordenesparcialesid'),
+    path('add_ordenparcial/<int:id>/', views.add_ordenparcial, name='add_ordenparcial'),
     path('edordenesprog/<int:id>/', views.edordenesprog, name='edordenesprog'),
     path('add_ordenesprog',views.add_ordenesprog,name='add_ordenesprog'),
     path('ordenescolaborador',views.ordenescolaborador,name='ordenescolaborador'),

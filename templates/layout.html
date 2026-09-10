@@ -18,66 +18,78 @@
 
 {% block contenedor %}
 
-<div style="background-color: white;color:white;font-size: 0.5rem;">
-  Prueba
-</div>
-<div
-  id="toast-container"
-  class="toast-container position-fixed top-0 end-0 p-3"
-  style="z-index: 1100;"
-></div>
-<div class="d-flex align-items-center w-100 px-3 titulo" style="color:white;">
 
-  <div class="d-flex align-items-center" style="font-family: 'Roboto Condensed', sans-serif;">
-      <button id="toggleSidebar" class="btn colorIconoMenu" >
-          <i class="fa fa-bars pe-8" aria-hidden="true" style="color:white;"></i>
-      </button>
-      <span style="padding-left:10px;font-family: 'Roboto Condensed', sans-serif; font-size:3.4rem; ">SGM</span>
+
+<div class="row justify-content-center">
+  <div class="formato align-items-center col-md-12 titulo p-3">
+    <div id="toast-container" class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 1100;">
+    </div>
+    
+    <div class="d-flex col-12 col-md-8 align-items-center">
+        <div>
+          <button id="toggleSidebar" class="btn" >
+              <i class="fa fa-bars pe-8 iconomenu" aria-hidden="true" style="font-size:2.4rem"></i>
+          </button>
+        </div>
+        <div>
+          <span style="font-family: 'Roboto Condensed', sans-serif; font-size:2.2rem; ">SGM</span>
+        </div>
+          <div class="fecha" style="font-size:1.0rem;"><span id="hora"></span>
+        </div>
+    </div>
+
+
+
+    <div class="d-flex col-11 col-md-4 align-items-center justify-content-center gap-1">
+        {% if user.is_authenticated %}
+        <i class="fa-solid fa-user" style="font-size:1.8rem;"></i>
+        <span style="font-size:16px;font-family: 'Roboto Condensed', sans-serif;padding-right:12px;">Hola {{ user.username }} </span>
+        <i class="fa-solid fa-gear fa-spin"  style="font-size:2.0rem;"></i>
+        {% endif %}
+
+
+        {% if user.is_authenticated %}
+
+            <a href="/usuarios/registro" class="btn colorfoot" style="font-family: 'Roboto Condensed', sans-serif;">Perfil</a>
+            <a href="/usuarios/logout" class="btn colorfoot" style="font-family: 'Roboto Condensed', sans-serif;">Salir</a>
+        {% else %}
+            <i class="fa-solid fa-gear fa-spin"></i>
+            <a href="/usuarios/login" class="btn btn-custom colorfoot">Login</a>
+            <a href="/usuarios/registro" class="btn btn-custom">Registro</a>
+        {% endif %}
+
+        <a href="{% url 'listar' %}">
+            <i class="bi bi-bell" style="font-size:1.5rem"></i>
+
+          <span
+        id="notif-badge"
+        class="position-absolute badge rounded-pill bg-danger"
+        style="
+            display:none;
+            font-size:1.5rem;
+            top: 25px;
+            right: 25px;
+        "
+
+          >
+              0
+          </span>
+        </a>
+    </div>
   </div>
-
-  <div class="d-flex align-items-center ms-auto" style="margin-right:30px;">
-    <a href="{% url 'listar' %}" class="position-relative"style="margin-right:50px;">
-        <i class="bi bi-bell"></i>
-        <span
-            id="notif-badge"
-            class="position-absolute top-0 start-200 translate-middle badge rounded-pill bg-danger"
-            style="display:none;"
-        >
-            0
-        </span>
-    </a>
-
-      {% if user.is_authenticated %}
-          <i class="fa-solid fa-user me-2 iconuser pos"></i>
-          <span style="font-size:16px;padding-right:20px;font-family: 'Roboto Condensed', sans-serif;">Hola {{ user.username }} </span>
-          <i class="fa-solid fa-gear fa-spin"></i>
-          <a href="/usuarios/registro" class="btn" style="color:white;font-family: 'Roboto Condensed', sans-serif;">Perfil</a>
-          <a href="/usuarios/logout" class="btn" style="color:white;font-family: 'Roboto Condensed', sans-serif;">Salir</a>
-      {% else %}
-          <i class="fa-solid fa-gear fa-spin"></i>
-          <a href="/usuarios/login" class="btn btn-custom" style="color:white">Login</a>
-          <a href="/usuarios/registro" class="btn btn-custom" style="color:white">Registro</a>
-      {% endif %}
-  </div>
-
 </div>
 
-
-
-  <div class="d-flex">
-
-    <nav id="sidebar" class="col-12 col-md-2 navestilo">
-
+<div class="d-flex">
+    <div id="sidebar" class="col-12 col-md-1 navestilo">
         <ul class="nav flex-column">
             <li class="nav-item">
               <a class="nav-link active color2" aria-current="page" href="{% url 'home' %}">
-                <i class="fa fa-home pe-4" aria-hidden="true" style="color:white"></i><span>Home</span></a>
+                <i class="fa fa-home pe-4" aria-hidden="true"></i><span>Home</span></a>
             </li>
-
             {% if perms.activos.view_activo %}
             <li class="nav-item">
               <a class="nav-link color2" data-bs-toggle="collapse" href="#submenu1" role="button" aria-expanded="false" aria-controls="submenu1">
-                <i class="fa fa-desktop pe-4" aria-hidden="true"style="color:white"></i><span>Activos</span>
+                <i class="fa fa-desktop pe-4" aria-hidden="true"></i><span>Activos</span>
               </a>
                 <div class="collapse" id="submenu1">
                   <ul class="nav flex-column ms-3">
@@ -96,18 +108,18 @@
                     <li><a class="dropdown-item colorli" href="{% url 'indicadores' %}">
                       <i class="fa fa-circle icon pe-3" aria-hidden="true"></i>Indicadores</a></li>
                 </ul>
-              </div>                 
+              </div>
             </li>
         {% endif %}
         {% if perms.repuestos.view_repuestos %}
             <li class="nav-item">
               <a class="nav-link color2" data-bs-toggle="collapse" href="#submenu2" role="button" aria-expanded="false" aria-controls="submenu2">
-                <i class="fa fa-shopping-cart pe-4" aria-hidden="true"style="color:white"></i><span>Almacén</span>
+                <i class="fa fa-shopping-cart pe-4" aria-hidden="true"></i><span>Almacén</span>
               </a>
                 <div class="collapse" id="submenu2">
                   <ul class="nav flex-column ms-3">
-                    <li><a class="dropdown-item colorli" href="{% url 'tienda' %}">
-                      <i class="fa fa-circle icon pe-3" aria-hidden="true"></i>Tienda</a></li>
+                    <!--<li><a class="dropdown-item colorli" href="{% url 'tienda' %}">-->
+                      <!--<i class="fa fa-circle icon pe-3" aria-hidden="true"></i>Tienda</a></li>-->
                     <li><a class="dropdown-item colorli" href="{% url 'repuesto' %}">
                       <i class="fa fa-circle icon pe-3" aria-hidden="true"></i>Listado de repuestos</a></li>
                     <li><a class="dropdown-item colorli" href="{% url 'stock' %}">
@@ -123,13 +135,13 @@
                     <li><a class="dropdown-item colorli" href="{% url 'indicadores_rep' %}">
                       <i class="fa fa-circle icon pe-3" aria-hidden="true"></i>Indicadores</a></li>
                   </ul>
-                </div>                 
+                </div>
             </li>
         {% endif %}
         {% if perms.preventivo.view_preventivo %}
             <li class="nav-item">
               <a class="nav-link color2" data-bs-toggle="collapse" href="#submenu3" role="button" aria-expanded="false" aria-controls="submenu3">
-                <i class="fa fa-list-ol pe-4" aria-hidden="true"style="color:white"></i><span>M.Preventivo</span>
+                <i class="fa fa-list-ol pe-4" aria-hidden="true"></i><span>M.Preventivo</span>
               </a>
               <div class="collapse" id="submenu3">
                 <ul class="nav flex-column ms-3">
@@ -137,57 +149,76 @@
                   <li><a class="dropdown-item colorli" href="{% url 'frecuencia' %}">
                     <i class="fa fa-circle icon pe-3" aria-hidden="true"></i>Frecuencia</a></li>
                   <li><a class="dropdown-item colorli" href="{% url 'planmp' %}">
-                    <i class="fa fa-circle icon pe-3" aria-hidden="true"></i>Plan General MP</a></li>       
+                    <i class="fa fa-circle icon pe-3" aria-hidden="true"></i>Plan General MP</a></li>
                   <li><a class="dropdown-item colorli" href="{% url 'repuestosplanmp' %}">
-                    <i class="fa fa-circle icon pe-3" aria-hidden="true"></i>Rep.Ins.asociados</a></li>          
+                    <i class="fa fa-circle icon pe-3" aria-hidden="true"></i>Rep.Ins.asociados</a></li>
                 </ul>
-              </div>   
+              </div>
             </li>
                   {% endif %}
       {% if perms.programadas.view_ordenprog %}
             <li class="nav-item">
               <a class="nav-link color2" data-bs-toggle="collapse" href="#submenu4" role="button" aria-expanded="false" aria-controls="submenu4">
-                <i class="fa fa-check-to-slot pe-4" aria-hidden="true"style="color:white"></i><span>OT mantenimiento</span>
+                <i class="fa fa-check-to-slot pe-4" aria-hidden="true"></i><span>OT mantenimiento</span>
               </a>
               <div class="collapse" id="submenu4">
                 <ul class="nav flex-column ms-3">
                   <li><a class="dropdown-item colorli" href="{% url 'ordenesprog' %}">
-                    <i class="fa fa-circle icon pe-3" aria-hidden="true"></i>Órdenes programadas</a></li>         
+                    <i class="fa fa-circle icon pe-3" aria-hidden="true"></i>Órdenes programadas</a></li>
+                </ul>
+                <ul class="nav flex-column ms-3">
+                  <li><a class="dropdown-item colorli" href="{% url 'ordenesparciales' %}">
+                    <i class="fa fa-circle icon pe-3" aria-hidden="true"></i>Órdenes parciales</a></li>
                 </ul>
                 <ul class="nav flex-column ms-3">
                   <li><a class="dropdown-item colorli" href="{% url 'ordenescolaborador' %}">
-                    <i class="fa fa-circle icon pe-3" aria-hidden="true"></i>OT por Colaborador</a></li>          
-                </ul>                
+                    <i class="fa fa-circle icon pe-3" aria-hidden="true"></i>OT por Colaborador</a></li>
+                </ul>
                 <ul class="nav flex-column ms-3">
                   <li><a class="dropdown-item colorli" href="{% url 'origen' %}">
-                    <i class="fa fa-circle icon pe-3" aria-hidden="true"></i>Origen</a></li>          
+                    <i class="fa fa-circle icon pe-3" aria-hidden="true"></i>Origen</a></li>
                 </ul>
-              </div>   
+              </div>
             </li>
                 {% endif %}
       {% if perms.mantenimiento.view_correctivo %}
             <li class="nav-item">
               <a class="nav-link color2" data-bs-toggle="collapse" href="#submenu5" role="button" aria-expanded="false" aria-controls="submenu5">
-                <i class="fa fa-wrench pe-4" aria-hidden="true"style="color:white"></i><span>M.Correctivo</span>
+                <i class="fa fa-wrench pe-4" aria-hidden="true"></i><span>M.Correctivo</span>
               </a>
               <div class="collapse" id="submenu5">
                 <ul class="nav flex-column ms-3">
                   <li><a class="dropdown-item colorli" href="{% url 'correctivo' %}">
-                    <i class="fa fa-circle icon pe-3" aria-hidden="true"></i>Solicitudes MC</a></li>       
+                    <i class="fa fa-circle icon pe-3" aria-hidden="true"></i>Solicitudes MC</a></li>
                   <li><a class="dropdown-item colorli" href="{% url 'motivofalla' %}">
-                    <i class="fa fa-circle icon pe-3" aria-hidden="true"></i>Motivos de falla</a></li>        
+                    <i class="fa fa-circle icon pe-3" aria-hidden="true"></i>Motivos de falla</a></li>
                   <li><a class="dropdown-item colorli" href="#">
-                    <i class="fa fa-circle icon pe-3" aria-hidden="true"></i>Alarmas</a></li> 
+                    <i class="fa fa-circle icon pe-3" aria-hidden="true"></i>Alarmas</a></li>
+                  <li><a class="dropdown-item colorli" href="#">
+                    <i class="fa fa-circle icon pe-3" aria-hidden="true"></i>Análisis MC</a></li>
+                  <li><a class="dropdown-item colorli" href="#">
+                    <i class="fa fa-circle icon pe-3" aria-hidden="true"></i>Plan de acción</a></li>
                 </ul>
-              </div>   
+              </div>
             </li>
             <li class="nav-item">
-                <a class="nav-link color2" href="#">
-                  <i class="fa fa-list-alt pe-4" aria-hidden="true"style="color:white"></i><span>TPM</span></a>
+                <a class="nav-link color2" data-bs-toggle="collapse" href="#submenu99" role="button" aria-expanded="false" aria-controls="submenu99">
+                  <i class="fa fa-list-alt pe-4" aria-hidden="true"></i><span>TPM</span>
+                </a>
+                <div class="collapse" id="submenu99">
+                  <ul class="nav flex-column ms-3">
+                    <li><a class="dropdown-item colorli" href="{% url 'tpm' %}">
+                      <i class="fa fa-circle icon pe-3" aria-hidden="true"></i><span>Mant.Autónomo</span></a></li>
+                    <li><a class="dropdown-item colorli" href="{% url 'insumos' %}">
+                      <i class="fa fa-circle icon pe-3" aria-hidden="true"></i><span>Rep/Insumos TPM</span></a></li>
+                    <li><a class="dropdown-item colorli" href="#">
+                      <i class="fa fa-circle icon pe-3" aria-hidden="true"></i><span>Solicitudes MA</span></a></li>
+                  </ul>
+                </div>
             </li>
             <li class="nav-item">
               <a class="nav-link color2" data-bs-toggle="collapse" href="#submenu6" role="button" aria-expanded="false" aria-controls="submenu6">
-                <i class="fa fa-plus-circle pe-4" aria-hidden="true"style="color:white"></i><span>Varios</span>
+                <i class="fa fa-plus-circle pe-4" aria-hidden="true"></i><span>Varios</span>
               </a>
               <div class="collapse" id="submenu6">
                 <ul class="nav flex-column ms-3">
@@ -196,8 +227,8 @@
                   <li><a class="dropdown-item colorli" href="{% url 'turnos' %}">
                     <i class="fa fa-circle icon pe-3" aria-hidden="true"></i><span>Turnos</span></a></li>
                 </ul>
-              </div> 
-            </li>  
+              </div>
+            </li>
                             {% endif %}
       {% if perms.notificaciones.view_notification %}
             <li class="nav-item">
@@ -209,13 +240,13 @@
                     <li><a class="dropdown-item colorli" href="{% url 'listar' %}">
                       <i class="fa fa-circle icon pe-4" aria-hidden="true"></i><span>Mensajes</span></a></li>
                   </ul>
-                </div>                 
+                </div>
             </li>
                 {% endif %}
       {% if perms.mantenimiento.view_matriz_gut %}
             <li class="nav-item">
               <a class="nav-link color2" data-bs-toggle="collapse" href="#submenu8" role="button" aria-expanded="false" aria-controls="submenu8">
-                <i class="fa fa-grid pe-4" aria-hidden="true"></i><span>Matriz GUT</span>
+                <i class="fa-solid fa-table-cells icon  pe-4" aria-hidden="true"></i><span>Matriz GUT</span>
               </a>
                 <div class="collapse" id="submenu8">
                   <ul class="nav flex-column ms-3">
@@ -243,16 +274,16 @@
                       <i class="fa fa-circle icon pe-4" aria-hidden="true"></i><span>Plan de acción</span></a>
                     </li>
                   </ul>
-                  
-                </div>                 
+
+                </div>
             </li>
                             {% endif %}
             <li class="nav-item">
                 <a class="nav-link color2" href="{% url 'indicadores' %}">
-                  <i class="fa fa-list-alt pe-4" aria-hidden="true"style="color:white"></i><span>Indicadores</span></a>
+                  <i class="fa fa-list-alt pe-4" aria-hidden="true"></i><span>Indicadores</span></a>
             </li>
           </ul>
-    </nav>
+        </div>
     <div id="mainContent" class="principal flex-grow-1">
       <section class="seccion">
         {% block index %} {% endblock %}
@@ -270,19 +301,23 @@
           {% block correctivo %}{% endblock %}
       </section>
   </div>
-  </div>
+</div>
 
 
 
 <footer>
-  <div class="d-flex align-items-center justify-content-center gap-3 colorlifooter" style="height:40px;">
-      <a class="colorfoot" style="text-decoration: none;font-weight:bold" href="#">SGM App V2.0</a> 
-      <a class="colorfoot" href="{% url 'contacto' %}">Contacto</a>
-      <a class="colorfoot" href="{% url 'preguntas_frecuentes' %}">Preguntas frecuentes</a>
-      <a class="colorfoot" href="#">Términos</a>
-      <a class="colorfoot" href="#">Privacidad</a>
+    <div class="row d-flex col-12 col-md-5 align-items-center justify-content-center mx-auto p-3">
+      <div class="d-flex col-12 col-md-4 align-items-center justify-content-center">
+        <a class="colorfoot" style="text-decoration: none;font-weight:bold" href="#">SGM App V2.0</a>
+      </div>
+      <div class="d-flex col-12 col-md-4 align-items-center justify-content-center">
+        <a class="colorfoot" href="{% url 'contacto' %}">Contacto</a>
+      </div>
+      <div class="d-flex col-12 col-md-4 align-items-center justify-content-center">
+        <a class="colorfoot" href="{% url 'preguntas_frecuentes' %}">Instructivos</a>
+      </div>
+    </div>
 
-  </div>
 </footer>
 
 {% endblock %}
@@ -291,12 +326,12 @@
   const sidebar = document.getElementById('sidebar');
   const main = document.getElementById('mainContent');
   const btn = document.getElementById('toggleSidebar');
-  
+
 
   const submenuIDs = ['submenu1','submenu2','submenu3','submenu4','submenu5','submenu6'];
-  
+
   let autoCloseTimer;
-  
+
   function cerrarSubmenus() {
       submenuIDs.forEach(id => {
           const submenu = document.getElementById(id);
@@ -312,41 +347,41 @@
           sidebar.classList.add('sidebar-collapsed');
           main.classList.add('main-expanded');
           cerrarSubmenus();
-      }, 15000); 
+      }, 15000);
   }
-  
- 
+
+
   function expandirSidebarSiContraido() {
       if(sidebar.classList.contains('sidebar-collapsed') || sidebar.classList.contains('sidebar-hidden')){
           sidebar.classList.remove('sidebar-collapsed', 'sidebar-hidden');
           main.classList.remove('main-expanded');
           iniciarAutoCierre();
-          return true; 
+          return true;
       }
       return false;
   }
-  
- 
+
+
   btn.addEventListener('click', () => {
       if(sidebar.classList.contains('sidebar-collapsed') || sidebar.classList.contains('sidebar-hidden')){
           sidebar.classList.remove('sidebar-collapsed','sidebar-hidden');
           main.classList.remove('main-expanded');
           iniciarAutoCierre();
       } else {
-          
+
           sidebar.classList.add('sidebar-collapsed');
           main.classList.add('main-expanded');
           clearTimeout(autoCloseTimer);
           cerrarSubmenus();
       }
   });
-  
+
   document.querySelectorAll('#sidebar > ul > li > a:not([data-bs-toggle])').forEach(link => {
       link.addEventListener('click', () => {
           expandirSidebarSiContraido();
       });
   });
-  
+
   document.querySelectorAll('#sidebar > ul > li > a[data-bs-toggle="collapse"]').forEach(link => {
     link.addEventListener('click', function(e) {
         const targetID = link.getAttribute('href').substring(1);
@@ -355,13 +390,13 @@
         const wasCollapsed = sidebar.classList.contains('sidebar-collapsed') || sidebar.classList.contains('sidebar-hidden');
 
         if(wasCollapsed){
-            e.preventDefault(); 
+            e.preventDefault();
             sidebar.classList.remove('sidebar-collapsed','sidebar-hidden');
             main.classList.remove('main-expanded');
             iniciarAutoCierre();
 
             const onTransitionEnd = () => {
-                submenu.classList.add('show'); 
+                submenu.classList.add('show');
                 sidebar.removeEventListener('transitionend', onTransitionEnd);
             };
             sidebar.addEventListener('transitionend', onTransitionEnd);
@@ -427,7 +462,7 @@ function showToast(title, message) {
                 <strong>${title}</strong><br>
                 ${message}
             </div>
-            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+            <button type="button" class="btn-close btn-close me-2 m-auto" data-bs-dismiss="toast"></button>
         </div>
     `;
 
@@ -463,7 +498,24 @@ fetch('/notificaciones/poll/')
 
 
   </script>
- 
+<script>
+function actualizarHora() {
+    const ahora = new Date();
+    const hora = ahora.toLocaleTimeString('es-AR', {
+        year:'2-digit',
+        month:'2-digit',
+        day:'2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
+    });
+
+    document.getElementById('hora').textContent = hora;
+}
+
+actualizarHora();
+setInterval(actualizarHora, 1000);
+</script>
 {% endblock %}
 
 {% block javascript5 %}

@@ -69,8 +69,8 @@ class Activo(models.Model):
     
 
 class Ficharepuesto(models.Model):
-    activo=models.ForeignKey(Activo,on_delete=models.DO_NOTHING)
-    repuesto=models.ForeignKey('repuestos.Repuestos',on_delete=models.DO_NOTHING)
+    activo=models.ForeignKey(Activo,on_delete=models.DO_NOTHING,null=True,blank=True)
+    repuesto=models.ForeignKey('repuestos.Repuestos',related_name='repuestoficha',on_delete=models.DO_NOTHING,null=True,blank=True)
     cantidad=models.FloatField(blank=True,null=True)
     aplicacion=models.CharField(blank=True,null=True)
     observaciones=models.CharField(max_length=200,blank=True,null=True)

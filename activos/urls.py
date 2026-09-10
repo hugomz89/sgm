@@ -1,5 +1,8 @@
 from django.urls import path
 from activos import views
+from django.conf import settings
+from django.conf.urls.static import static
+
 
 urlpatterns = [
     path('', views.activos, name='activos'),
@@ -32,3 +35,6 @@ urlpatterns = [
     path('grafico/data/', views.activos_grafico_ajax, name='activos_grafico_ajax'),  
     path('indicadores/', views.indicadores, name='indicadores'), 
 ]
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL,
+                          document_root=settings.MEDIA_ROOT)

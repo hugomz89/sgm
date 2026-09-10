@@ -49,7 +49,7 @@ class Repuestos(models.Model):
     precio=models.FloatField()
     proveedor=models.ForeignKey(Proveedor,on_delete=models.DO_NOTHING)
     stockmin=models.FloatField()
-    stockactual=models.FloatField()
+    stockactual=models.FloatField(null=True,blank=True)
     critico=models.BooleanField()
     estado = models.CharField(
         max_length=10, choices=APROBACION_PRODUCTO, default="Borrador"
@@ -73,24 +73,25 @@ class Unidades(models.Model):
         return '%s'% self.unidad
 
 class Compras(models.Model):
-    articulo=models.ForeignKey(Repuestos,on_delete=models.DO_NOTHING)
-    cantidad=models.FloatField()
-    unidad=models.ForeignKey(Unidades,on_delete=models.DO_NOTHING)
-    proveedor=models.ForeignKey(Proveedor,on_delete=models.DO_NOTHING)
-    fecha=models.DateField()
-    precio=models.FloatField()
-    numcotizacion=models.CharField(max_length=20,db_index=True)
-    numnp=models.CharField(max_length=20,db_index=True)
-    numremito=models.CharField(max_length=20,db_index=True)
-    observaciones=models.CharField(max_length=200,db_index=True)
-    slug=models.SlugField(db_index=True)
+    fecha=models.DateField(auto_now_add=True)
+    numcotizacion=models.CharField(max_length=20,db_index=True,null=True)
+    fechacot=models.DateField(null=True)
+    proveedor=models.ForeignKey(Proveedor,on_delete=models.DO_NOTHING,null=True)
+    solicito=models.ForeignKey(settings.AUTH_USER_MODEL,null=True,on_delete=models.DO_NOTHING)
+    precio=models.FloatField(null=True,blank=True)
+    numsolped=models.CharField(max_length=20,db_index=True,null=True,blank=True)
+    fechasolped=models.DateField(auto_now=True,null=True,blank=True)
+    numnp=models.CharField(max_length=20,db_index=True,null=True,blank=True)
+    fechanp=models.DateField(auto_now=True,null=True,blank=True)
+    numremito=models.CharField(max_length=20,db_index=True,null=True,blank=True)
+    observaciones=models.CharField(max_length=200,db_index=True,null=True,blank=True)
 
     def __str__(self,):
-        return '%s'% self.articulo
+        return '%s'% self.numcotizacion
     
 class Stock(models.Model):
     fecharegistro=models.DateTimeField(auto_now_add=True)
-    fecha=models.DateTimeField(default=datetime.now())
+    fecha=models.DateTimeField(null=True,blank=True)
     usuario=models.ForeignKey(settings.AUTH_USER_MODEL,null=True,blank=True,on_delete=models.DO_NOTHING)
     articulo=models.ForeignKey(Repuestos,on_delete=models.DO_NOTHING)
     cantidad=models.FloatField()

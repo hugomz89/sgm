@@ -1,6 +1,13 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from .models import MatrizGUT,Gravedad,Urgencia,Tendencia,Planaccion,Accion
 from .forms import GravedadForm,UrgenciaForm,TendenciaForm,MatrizGUTForm,PlanaccionForm,AccionForm
+from django.contrib.auth.decorators import permission_required
+from activos.models import Activo
+from django.urls import reverse
+from django.contrib.auth.decorators import permission_required
+from django.contrib import messages
+from .forms import ImportExcelForm
+from sgm.utils.excel_importer import ExcelImporter1
 
 def gravedad(request):
     gravedades = Gravedad.objects.all().order_by('gravedad')
@@ -174,3 +181,61 @@ def ed_matrizgut(request, id):
         form = MatrizGUTForm(instance=item)
 
     return render(request, 'gut/ed_matrizgut.html', {'form': form})
+
+
+@permission_required("activos.view_activo", raise_exception=True)
+def importar_generico(request, model, field_map, preprocessors=None, success_url="/"):
+
+    if request.method == "POST":
+        form = ImportExcelForm(request.POST, request.FILES)
+        if form.is_valid():
+            importer = ExcelImporter1(model, field_map, preprocessors)
+            created, updated, errors = importer.import_file(request.FILES["archivo"])
+
+            messages.success(request, f"Registros creados: {created}, actualizados: {updated}")
+
+            for error in errors:
+                messages.error(request, error)
+
+            return redirect(success_url)
+        else:
+            print("Fallo")
+    else:
+        form = ImportExcelForm()
+
+    return render(request, "importar_generico.html", {"form": form})
+
+
+
+from django.contrib.auth.decorators import user_passes_test
+
+@user_passes_test(lambda u: u.is_superuser)
+def importar_gut(request):
+
+    field_map = {
+        "fecha": "fecha",
+        "gravedad": "gravedad",
+        "urgencia": "urgencia",
+        "tendencia": "tendencia",
+        "activo":"activo",
+        "accion":"accion",
+        "observaciones":"observaciones"
+    }
+
+    preprocessors = {
+        "gravedad": lambda v: Gravedad.objects.get_or_create(gravedad=v, defaults={"slug": v})[0],
+        "urgencia": lambda v: Urgencia.objects.get_or_create(urgencia=v, defaults={"slug": v})[0],
+        "tendencia": lambda v: Tendencia.objects.get_or_create(tendencia=v, defaults={"slug": v})[0] if v else None,
+        "activo": lambda v: Activo.objects.get_or_create(codigo=v)[0]
+    }
+
+
+
+
+    return importar_generico(
+        request,
+        model=MatrizGUT,
+        field_map=field_map,
+        preprocessors=preprocessors,
+        success_url=reverse("matrizgut")
+    )
